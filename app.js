@@ -539,7 +539,6 @@ async function loadProfilePhoto() {
     $("profileFallback").hidden = false;
   }
 }
-$("profileEditButton").addEventListener("click", () => $("profilePhotoInput").click());
 $("profilePhotoInput").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   event.target.value = "";

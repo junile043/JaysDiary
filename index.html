@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d1512">
   <title>재이의 성장일기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -49,7 +53,7 @@
         <article class="hero-card">
           <img id="profilePhoto" class="hero-photo" alt="재이 프로필 사진" hidden>
           <div id="profileFallback" class="hero-fallback" aria-hidden="true"><span>재이</span></div>
-          <button class="profile-edit" id="profileEditButton" type="button">✎ 프로필</button>
+          <label class="profile-edit" for="profilePhotoInput">✎ 프로필</label>
           <input id="profilePhotoInput" type="file" accept="image/*" class="visually-hidden-input">
           <div class="hero-overlay">
             <h1>재이의 성장일기</h1>
