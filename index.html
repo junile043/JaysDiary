@@ -15,20 +15,14 @@
       <div class="hero-copy">
         <p class="eyebrow">아빠와 엄마가 함께 쓰는</p>
         <h1>재이의 성장일기</h1>
-        <p class="profile">재이 · <span id="ageText">개월 수 계산 중</span><br>아이온어린이집 아기새반 · 2025년 4월 21일생</p>
+        <p class="profile">재이 · <span id="ageText">개월 수 계산 중</span></p>
       </div>
       <div class="hero-badge" aria-hidden="true"><span id="ageNumber">–</span><small>개월</small></div>
     </header>
 
     <section id="setupView" class="panel setup" hidden>
       <h2>연결 설정이 필요해요</h2>
-      <p>Supabase 프로젝트를 만든 뒤 <code>config.js</code>에 프로젝트 URL과 anon key를 넣어주세요. 자세한 순서는 <code>README.md</code>에 정리되어 있습니다.</p>
-      <ol>
-        <li>Supabase 프로젝트 생성</li>
-        <li><code>schema.sql</code> 실행</li>
-        <li>아빠·엄마 이메일을 허용 목록에 추가</li>
-        <li><code>config.js</code> 입력 후 배포</li>
-      </ol>
+      <p>Supabase 프로젝트를 만든 뒤 <code>config.js</code>에 프로젝트 URL과 anon key를 넣어주세요.</p>
     </section>
 
     <section id="authView" class="panel auth" hidden>
@@ -57,34 +51,126 @@
         </div>
       </div>
 
-      <form id="entryForm" class="panel entry-form">
-        <h2 id="formTitle">새 기록 남기기</h2>
-        <input id="entryId" type="hidden">
-        <div class="grid two">
-          <label>날짜<input id="entryDate" type="date" required></label>
-          <label>카테고리
-            <select id="entryCategory"><option>일상</option><option>놀이</option><option>기념일</option><option>건강</option><option>어린이집</option><option>가족</option></select>
-          </label>
-        </div>
-        <label>제목<input id="entryTitle" maxlength="120" required placeholder="오늘 재이는 어땠나요?"></label>
-        <div class="grid two">
-          <label>기분
-            <select id="entryMood"><option>행복</option><option>평온</option><option>호기심</option><option>집중</option><option>수줍음</option><option>신남</option><option>졸림</option></select>
-          </label>
-          <label>사진<input id="entryPhoto" type="file" accept="image/*"></label>
-        </div>
-        <label>글<textarea id="entryBody" rows="4" maxlength="4000" placeholder="사진 속 재이의 모습과 감정을 짧게 남겨보세요."></textarea></label>
-        <div id="photoPreviewWrap" hidden><img id="photoPreview" alt="선택한 사진 미리보기"></div>
-        <p id="formMessage" class="message" role="status"></p>
-        <div class="form-actions">
-          <button class="secondary" id="cancelEdit" type="button" hidden>수정 취소</button>
-          <button class="primary" type="submit" id="saveButton">기록 저장</button>
-        </div>
-      </form>
+      <nav class="tabs" role="tablist" aria-label="앱 메뉴">
+        <button type="button" role="tab" data-tab="home" class="tab active">홈</button>
+        <button type="button" role="tab" data-tab="diary" class="tab">성장일기</button>
+        <button type="button" role="tab" data-tab="growth" class="tab">성장기록</button>
+        <button type="button" role="tab" data-tab="checkup" class="tab">건강검진</button>
+        <button type="button" role="tab" data-tab="info" class="tab">육아정보</button>
+      </nav>
 
-      <div class="list-head"><h2>함께 쌓인 날들</h2><button class="text-button" id="refreshButton" type="button">새로고침</button></div>
-      <p id="listMessage" class="message" role="status"></p>
-      <div id="entries" class="entries"></div>
+      <!-- 홈 대시보드 -->
+      <div id="tab-home" class="tab-panel">
+        <div class="dash-grid">
+          <article class="panel dash-card profile-card">
+            <h2>재이 프로필</h2>
+            <dl class="profile-list">
+              <div><dt>이름</dt><dd>재이</dd></div>
+              <div><dt>생년월일</dt><dd>2025년 4월 21일</dd></div>
+              <div><dt>현재</dt><dd id="dashAge">계산 중</dd></div>
+              <div><dt>어린이집</dt><dd>아이온어린이집 아기새반</dd></div>
+            </dl>
+          </article>
+          <article class="panel dash-card">
+            <h2>다음 건강검진</h2>
+            <div id="dashCheckup" class="dash-body">불러오는 중이에요.</div>
+            <button class="text-button" type="button" data-goto="checkup">검진 일정 전체 보기 →</button>
+          </article>
+          <article class="panel dash-card">
+            <h2>오늘의 놀이 추천</h2>
+            <div id="dashPlay" class="dash-body"></div>
+            <button class="text-button" type="button" data-goto="info">개월별 육아정보 보기 →</button>
+          </article>
+          <article class="panel dash-card">
+            <h2>최근 키·몸무게</h2>
+            <div id="dashMeasure" class="dash-body">불러오는 중이에요.</div>
+            <button class="text-button" type="button" data-goto="growth">성장기록 보기 →</button>
+          </article>
+        </div>
+        <div class="list-head"><h2>최근 기록</h2><button class="text-button" type="button" data-goto="diary">성장일기 전체 보기 →</button></div>
+        <div id="dashEntries" class="entries compact"></div>
+      </div>
+
+      <!-- 성장일기 -->
+      <div id="tab-diary" class="tab-panel" hidden>
+        <form id="entryForm" class="panel entry-form">
+          <h2 id="formTitle">새 기록 남기기</h2>
+          <input id="entryId" type="hidden">
+          <div class="grid two">
+            <label>날짜<input id="entryDate" type="date" required></label>
+            <label>카테고리
+              <select id="entryCategory"><option>일상</option><option>놀이</option><option>기념일</option><option>건강</option><option>어린이집</option><option>가족</option></select>
+            </label>
+          </div>
+          <label>제목<input id="entryTitle" maxlength="120" required placeholder="오늘 재이는 어땠나요?"></label>
+          <div class="grid two">
+            <label>기분
+              <select id="entryMood"><option>행복</option><option>평온</option><option>호기심</option><option>집중</option><option>수줍음</option><option>신남</option><option>졸림</option></select>
+            </label>
+            <label>사진<input id="entryPhoto" type="file" accept="image/*"></label>
+          </div>
+          <label>글<textarea id="entryBody" rows="4" maxlength="4000" placeholder="사진 속 재이의 모습과 감정을 짧게 남겨보세요."></textarea></label>
+          <div id="photoPreviewWrap" hidden><img id="photoPreview" alt="선택한 사진 미리보기"></div>
+          <p id="formMessage" class="message" role="status"></p>
+          <div class="form-actions">
+            <button class="secondary" id="cancelEdit" type="button" hidden>수정 취소</button>
+            <button class="primary" type="submit" id="saveButton">기록 저장</button>
+          </div>
+        </form>
+
+        <div class="list-head"><h2>함께 쌓인 날들</h2><button class="text-button" id="refreshButton" type="button">새로고침</button></div>
+        <p id="listMessage" class="message" role="status"></p>
+        <div id="entries" class="entries"></div>
+      </div>
+
+      <!-- 성장기록 -->
+      <div id="tab-growth" class="tab-panel" hidden>
+        <p id="growthNotice" class="notice" hidden></p>
+        <form id="measureForm" class="panel entry-form">
+          <h2>키·몸무게 기록하기</h2>
+          <div class="grid three">
+            <label>날짜<input id="measureDate" type="date" required></label>
+            <label>키 (cm)<input id="measureHeight" type="number" step="0.1" min="30" max="160" placeholder="예: 82.5"></label>
+            <label>몸무게 (kg)<input id="measureWeight" type="number" step="0.1" min="1" max="60" placeholder="예: 11.2"></label>
+          </div>
+          <label>메모<input id="measureNote" maxlength="200" placeholder="예: 어린이집 신체측정"></label>
+          <p id="measureMessage" class="message" role="status"></p>
+          <div class="form-actions"><button class="primary" type="submit">성장기록 저장</button></div>
+        </form>
+        <section class="panel trend-panel">
+          <h2>성장 추이</h2>
+          <div id="trendChart" class="trend-chart"></div>
+          <div id="measureList" class="measure-list"></div>
+        </section>
+        <section class="panel milestone-panel">
+          <h2>발달 이정표 체크리스트</h2>
+          <p class="muted">아빠·엄마가 함께 체크하는 목록이에요. 아이마다 속도가 다르니 참고용으로만 봐주세요.</p>
+          <p id="milestoneMessage" class="message" role="status"></p>
+          <div id="milestones"></div>
+        </section>
+      </div>
+
+      <!-- 건강검진 -->
+      <div id="tab-checkup" class="tab-panel" hidden>
+        <p id="checkupNotice" class="notice" hidden></p>
+        <section class="panel">
+          <h2>영유아 건강검진 일정</h2>
+          <p class="muted">생년월일(2025년 4월 21일) 기준 국민건강보험공단 영유아 건강검진 8차·구강검진 4차 기간이에요. 완료 체크와 메모는 아빠·엄마가 함께 공유합니다.</p>
+          <p id="checkupMessage" class="message" role="status"></p>
+          <div id="checkupList" class="checkup-list"></div>
+          <p class="muted small">출처: <a href="https://www.nhis.or.kr/nhis/policy/wbhada20400m01.do" target="_blank" rel="noopener">국민건강보험공단 건강검진 실시기준</a> · 정확한 대상 기간은 공단 안내를 확인하세요.</p>
+        </section>
+      </div>
+
+      <!-- 육아정보 -->
+      <div id="tab-info" class="tab-panel" hidden>
+        <section class="panel">
+          <h2>개월별 육아정보</h2>
+          <p class="muted">0~48개월 구간별 발달·놀이·학습법 정리예요. 재이의 현재 구간이 펼쳐져 있습니다.</p>
+          <div id="infoList"></div>
+          <p class="muted small">일반적인 발달 참고 정보이며, 걱정되는 점이 있으면 소아청소년과·건강검진 상담에서 확인하세요.</p>
+        </section>
+      </div>
     </section>
   </main>
   <script src="app.js"></script>
