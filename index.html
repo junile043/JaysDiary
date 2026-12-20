@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f0e6">
+  <title>재이의 성장일기</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">아빠와 엄마가 함께 쓰는</p>
+        <h1>재이의 성장일기</h1>
+        <p class="profile">재이 · <span id="ageText">개월 수 계산 중</span><br>아이온어린이집 아기새반 · 2025년 4월 21일생</p>
+      </div>
+      <div class="hero-badge" aria-hidden="true"><span id="ageNumber">–</span><small>개월</small></div>
+    </header>
+
+    <section id="setupView" class="panel setup" hidden>
+      <h2>연결 설정이 필요해요</h2>
+      <p>Supabase 프로젝트를 만든 뒤 <code>config.js</code>에 프로젝트 URL과 anon key를 넣어주세요. 자세한 순서는 <code>README.md</code>에 정리되어 있습니다.</p>
+      <ol>
+        <li>Supabase 프로젝트 생성</li>
+        <li><code>schema.sql</code> 실행</li>
+        <li>아빠·엄마 이메일을 허용 목록에 추가</li>
+        <li><code>config.js</code> 입력 후 배포</li>
+      </ol>
+    </section>
+
+    <section id="authView" class="panel auth" hidden>
+      <h2 id="authTitle">로그인</h2>
+      <p class="muted">허용된 아빠·엄마 계정만 일기를 볼 수 있어요.</p>
+      <form id="authForm">
+        <label>이메일<input id="authEmail" type="email" autocomplete="email" required></label>
+        <label>비밀번호<input id="authPassword" type="password" autocomplete="current-password" required minlength="6"></label>
+        <button class="primary" type="submit" id="authSubmit">로그인</button>
+      </form>
+      <button class="text-button" id="authToggle" type="button">처음이신가요? 회원가입</button>
+      <p id="authMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="deniedView" class="panel" hidden>
+      <h2>아직 허용되지 않은 계정이에요</h2>
+      <p><strong id="deniedEmail"></strong> 계정은 가족 허용 목록에 없어 기록을 볼 수 없습니다. 관리자에게 이메일을 알려주세요.</p>
+      <button class="secondary" id="deniedLogout" type="button">로그아웃</button>
+    </section>
+
+    <section id="appView" hidden>
+      <div class="toolbar">
+        <div><strong id="userEmail"></strong><span>님으로 로그인 중</span></div>
+        <div class="toolbar-actions">
+          <button class="secondary" id="logoutButton" type="button">로그아웃</button>
+        </div>
+      </div>
+
+      <form id="entryForm" class="panel entry-form">
+        <h2 id="formTitle">새 기록 남기기</h2>
+        <input id="entryId" type="hidden">
+        <div class="grid two">
+          <label>날짜<input id="entryDate" type="date" required></label>
+          <label>카테고리
+            <select id="entryCategory"><option>일상</option><option>놀이</option><option>기념일</option><option>건강</option><option>어린이집</option><option>가족</option></select>
+          </label>
+        </div>
+        <label>제목<input id="entryTitle" maxlength="120" required placeholder="오늘 재이는 어땠나요?"></label>
+        <div class="grid two">
+          <label>기분
+            <select id="entryMood"><option>행복</option><option>평온</option><option>호기심</option><option>집중</option><option>수줍음</option><option>신남</option><option>졸림</option></select>
+          </label>
+          <label>사진<input id="entryPhoto" type="file" accept="image/*"></label>
+        </div>
+        <label>글<textarea id="entryBody" rows="4" maxlength="4000" placeholder="사진 속 재이의 모습과 감정을 짧게 남겨보세요."></textarea></label>
+        <div id="photoPreviewWrap" hidden><img id="photoPreview" alt="선택한 사진 미리보기"></div>
+        <p id="formMessage" class="message" role="status"></p>
+        <div class="form-actions">
+          <button class="secondary" id="cancelEdit" type="button" hidden>수정 취소</button>
+          <button class="primary" type="submit" id="saveButton">기록 저장</button>
+        </div>
+      </form>
+
+      <div class="list-head"><h2>함께 쌓인 날들</h2><button class="text-button" id="refreshButton" type="button">새로고침</button></div>
+      <p id="listMessage" class="message" role="status"></p>
+      <div id="entries" class="entries"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
