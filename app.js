@@ -36,11 +36,21 @@ function addDays(date, days) {
 function fmtDateObj(d) {
   return new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric" }).format(d);
 }
+function fmtShort(d) {
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+}
 function setAge() {
   const months = ageMonths();
-  $("ageNumber").textContent = months;
-  $("ageText").textContent = `생후 ${months}개월 · D+${ageDays()}일`;
-  $("dashAge").textContent = `생후 ${months}개월 (D+${ageDays()}일)`;
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  $("statAge").textContent = years > 0 ? `${years}세 ${rest}개월` : `${months}개월`;
+  $("statDays").textContent = `D+${ageDays()}`;
+}
+function updateMilestoneCount() {
+  const total = MILESTONES.reduce((sum, g) => sum + g.items.length, 0);
+  const done = [...milestoneChecks.values()].filter((r) => r.checked).length;
+  $("statMilestones").textContent = `${done}/${total}`;
+  $("milestoneCount").textContent = `${done}/${total}`;
 }
 
 /* ---------- 공통 ---------- */
@@ -100,8 +110,9 @@ const AGE_GROUPS = [
     play: ["끌고 다니는 장난감 산책", "블록 쌓기", "물·모래 촉감 놀이"],
     learn: ["그림책에서 동물·사물 찾기", "두 단어 조합으로 말 걸기(예: '물 주세요')"] },
   { key: "g5", label: "19~24개월", min: 19, max: 24,
-    develop: ["뛰기 시작하고 공을 차요.", "두 단어 문장이 늘어요.", "'내 거' 하며 자기 주장이 강해져요."],
-    play: ["공 던지고 받기", "낙서·크레용 놀이", "역할놀이(인형 밥 먹이기)"],
+    headline: "두 단어를 잇고, '내가 할래'가 늘어나는 시기",
+    develop: ["뛰기 시작하고 공을 차요.", "'엄마 줘'처럼 두 단어를 연결해요.", "인형 돌보기 같은 상징 놀이가 시작돼요."],
+    play: ["역할놀이|인형 밥 먹이기, 전화하기 흉내를 함께 해요.", "선택 놀이|'빨간 컵과 파란 컵 중 무엇을 쓸까?' 선택지를 줘요.", "공 놀이|공을 던지고 차며 몸을 크게 움직여요."],
     learn: ["색·모양 이름 놀이처럼 알려주기", "선택지 두 개 주고 고르게 하기"] },
   { key: "g6", label: "25~36개월", min: 25, max: 36,
     develop: ["짧은 문장으로 대화가 가능해져요.", "혼자 옷 입기·손 씻기를 시도해요.", "친구와 나란히 노는 병행놀이를 해요."],
@@ -112,6 +123,19 @@ const AGE_GROUPS = [
     play: ["보드게임·메모리 카드", "역할놀이 확장(가게놀이)", "자전거·킥보드 타기"],
     learn: ["글자·숫자에 흥미 보일 때 놀이로 연결하기", "하루 일과를 말로 정리해보기"] },
 ];
+const GROUP_HEADLINES = {
+  g0: "세상과 처음 눈을 맞추는 시기",
+  g1: "뒤집고, 잡고, 소리 내어 웃는 시기",
+  g2: "앉고 기며 세상을 넓혀가는 시기",
+  g3: "첫 걸음과 첫 단어를 준비하는 시기",
+  g4: "걷고 흉내 내며 말이 늘어나는 시기",
+  g6: "문장으로 말하고 혼자 해보려는 시기",
+  g7: "질문이 많아지고 상상놀이가 풍부해지는 시기",
+};
+function playParts(play) {
+  const [title, ...rest] = String(play).split("|");
+  return { title, desc: rest.join("|") };
+}
 function currentGroup() {
   const m = ageMonths();
   return AGE_GROUPS.find((g) => m >= g.min && m <= g.max) || AGE_GROUPS[AGE_GROUPS.length - 1];
@@ -119,29 +143,46 @@ function currentGroup() {
 function renderTodayPlay() {
   const group = currentGroup();
   const dayIndex = Math.floor(Date.now() / 86400000);
-  const play = group.play[dayIndex % group.play.length];
-  $("dashPlay").innerHTML = `<p class="dash-big">${escapeHtml(play)}</p><p class="muted">${group.label} 구간 추천 놀이예요. 재이의 반응을 보며 짧게 자주 해보세요.</p>`;
+  const { title, desc } = playParts(group.play[dayIndex % group.play.length]);
+  $("dashPlayTitle").textContent = `오늘의 놀이 · ${group.label}`;
+  $("dashPlayLink").textContent = `${group.label} 놀이·학습 더 보기 →`;
+  $("dashPlay").innerHTML = `<p class="play-title">${escapeHtml(title)}</p>${desc ? `<p class="play-desc">${escapeHtml(desc)}</p>` : ""}`;
 }
+let selectedInfoKey = null;
 function renderInfo() {
   const current = currentGroup();
-  $("infoList").innerHTML = AGE_GROUPS.map((g) => `
-    <details class="info-group" ${g.key === current.key ? "open" : ""}>
-      <summary>${g.label}${g.key === current.key ? ' <span class="chip">재이 현재 구간</span>' : ""}</summary>
-      <div class="info-cols">
-        <div><h3>발달 모습</h3><ul>${g.develop.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></div>
-        <div><h3>놀이 추천</h3><ul>${g.play.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></div>
-        <div><h3>학습·습관</h3><ul>${g.learn.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></div>
-      </div>
-    </details>`).join("");
+  if (!selectedInfoKey) selectedInfoKey = current.key;
+  const group = AGE_GROUPS.find((g) => g.key === selectedInfoKey) || current;
+  $("infoIntro").textContent = `지금 ${ageMonths()}개월이라 ${current.label} 구간을 먼저 보여드려요. 다른 구간도 눌러서 볼 수 있어요.`;
+  $("infoChips").innerHTML = AGE_GROUPS.map((g) =>
+    `<button type="button" role="tab" class="info-chip ${g.key === group.key ? "active" : ""}" data-info-group="${g.key}">${g.label}</button>`).join("");
+  $("infoChips").querySelectorAll("[data-info-group]").forEach((btn) =>
+    btn.addEventListener("click", () => { selectedInfoKey = btn.dataset.infoGroup; renderInfo(); }));
+  const headline = group.headline || GROUP_HEADLINES[group.key] || "";
+  $("infoList").innerHTML = `
+    <article class="info-highlight">
+      <p class="hl-sub">${group.label}${group.key === current.key ? " · 재이의 지금 시기" : ""}</p>
+      <h2>${escapeHtml(headline)}</h2>
+      <ul>${group.develop.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+    </article>
+    <h2 class="info-section-title"><span class="sparkle" aria-hidden="true">✦</span> 놀이법</h2>
+    <div class="info-cards">
+      ${group.play.map((play) => { const { title, desc } = playParts(play);
+        return `<article class="info-card"><h3>${escapeHtml(title)}</h3>${desc ? `<p>${escapeHtml(desc)}</p>` : ""}</article>`; }).join("")}
+    </div>
+    <h2 class="info-section-title"><span class="sparkle" aria-hidden="true">✦</span> 학습·습관</h2>
+    <div class="info-cards">
+      <article class="info-card"><ul>${group.learn.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></article>
+    </div>`;
 }
 
 const MILESTONES = [
-  { group: "0~6개월", items: ["눈을 맞추고 웃는다", "고개를 가누고 뒤집는다", "소리 내어 웃는다", "손을 뻗어 물건을 잡는다"] },
-  { group: "7~12개월", items: ["혼자 앉는다", "기어 다닌다", "붙잡고 선다", "엄마·아빠를 말한다"] },
-  { group: "13~18개월", items: ["혼자 걷는다", "블록을 쌓는다", "숟가락질을 시도한다", "간단한 지시를 따른다"] },
-  { group: "19~24개월", items: ["뛰기 시작한다", "공을 찬다", "두 단어를 이어 말한다", "낙서를 한다"] },
-  { group: "25~36개월", items: ["짧은 문장으로 말한다", "혼자 옷을 입으려 한다", "퍼즐을 맞춘다", "친구와 나란히 논다"] },
-  { group: "37~48개월", items: ["질문을 많이 한다", "가위질을 시도한다", "차례를 지킨다", "상상놀이를 한다"] },
+  { group: "0~3개월", items: ["사회적 미소 짓기", "엎드려 머리 들기", "옹알이 시작", "눈으로 물건 따라보기"] },
+  { group: "4~6개월", items: ["뒤집기", "손 뻗어 잡기", "소리 내어 웃기", "받쳐주면 앉기"] },
+  { group: "7~9개월", items: ["혼자 앉기", "기어 다니기", "낯가림 시작", "작은 물건 집기"] },
+  { group: "10~12개월", items: ["붙잡고 서기", "첫 단어 말하기", "짝짜꿍·잼잼 하기", "컵으로 마시기 시도"] },
+  { group: "13~18개월", items: ["혼자 걷기", "블록 쌓기", "숟가락질 시도", "간단한 지시 따르기"] },
+  { group: "19~24개월", items: ["뛰기 시작하기", "공 차기", "두 단어 이어 말하기", "낙서하기"] },
 ];
 function milestoneKey(groupIdx, itemIdx) { return `m${groupIdx}_${itemIdx}`; }
 function renderMilestones() {
@@ -156,6 +197,7 @@ function renderMilestones() {
       }).join("")}
     </div>`).join("");
   $("milestones").querySelectorAll("[data-milestone]").forEach((box) => box.addEventListener("change", () => toggleMilestone(box.dataset.milestone, box.checked)));
+  updateMilestoneCount();
 }
 async function toggleMilestone(key, checked) {
   const payload = { milestone_key: key, checked, checked_at: checked ? new Date().toISOString() : null, author_email: currentUser.email.toLowerCase() };
@@ -168,18 +210,18 @@ async function toggleMilestone(key, checked) {
 
 /* ---------- 건강검진 ---------- */
 const CHECKUPS = [
-  { key: "health1", type: "건강검진", round: "1차", label: "생후 14~35일", start: () => addDays(BIRTHDATE, 14), end: () => addDays(BIRTHDATE, 35) },
-  { key: "health2", type: "건강검진", round: "2차", label: "4~6개월", startM: 4, endM: 6 },
-  { key: "health3", type: "건강검진", round: "3차", label: "9~12개월", startM: 9, endM: 12 },
-  { key: "health4", type: "건강검진", round: "4차", label: "18~24개월", startM: 18, endM: 24 },
-  { key: "health5", type: "건강검진", round: "5차", label: "30~36개월", startM: 30, endM: 36 },
-  { key: "health6", type: "건강검진", round: "6차", label: "42~48개월", startM: 42, endM: 48 },
-  { key: "health7", type: "건강검진", round: "7차", label: "54~60개월", startM: 54, endM: 60 },
-  { key: "health8", type: "건강검진", round: "8차", label: "66~71개월", startM: 66, endM: 71 },
-  { key: "oral1", type: "구강검진", round: "1차", label: "18~29개월", startM: 18, endM: 29 },
-  { key: "oral2", type: "구강검진", round: "2차", label: "30~41개월", startM: 30, endM: 41 },
-  { key: "oral3", type: "구강검진", round: "3차", label: "42~53개월", startM: 42, endM: 53 },
-  { key: "oral4", type: "구강검진", round: "4차", label: "54~65개월", startM: 54, endM: 65 },
+  { key: "health1", type: "건강검진", round: "1차", label: "생후 14~35일", start: () => addDays(BIRTHDATE, 14), end: () => addDays(BIRTHDATE, 35) , desc: "문진·진찰, 신체계측, 건강교육" },
+  { key: "health2", type: "건강검진", round: "2차", label: "4~6개월", startM: 4, endM: 6 , desc: "문진·진찰, 신체계측, 건강교육" },
+  { key: "health3", type: "건강검진", round: "3차", label: "9~12개월", startM: 9, endM: 12 , desc: "문진·진찰, 신체계측, 발달선별검사·상담, 건강교육" },
+  { key: "health4", type: "건강검진", round: "4차", label: "18~24개월", startM: 18, endM: 24 , desc: "문진·진찰, 신체계측, 발달선별검사·상담, 건강교육" },
+  { key: "health5", type: "건강검진", round: "5차", label: "30~36개월", startM: 30, endM: 36 , desc: "문진·진찰, 신체계측, 발달선별검사·상담, 건강교육" },
+  { key: "health6", type: "건강검진", round: "6차", label: "42~48개월", startM: 42, endM: 48 , desc: "문진·진찰, 신체계측, 발달선별검사·상담, 건강교육" },
+  { key: "health7", type: "건강검진", round: "7차", label: "54~60개월", startM: 54, endM: 60 , desc: "문진·진찰, 신체계측, 발달선별검사·상담, 건강교육" },
+  { key: "health8", type: "건강검진", round: "8차", label: "66~71개월", startM: 66, endM: 71 , desc: "문진·진찰, 신체계측, 발달선별검사·상담, 건강교육" },
+  { key: "oral1", type: "구강검진", round: "1차", label: "18~29개월", startM: 18, endM: 29 , desc: "구강 문진·진찰, 구강 보건교육" },
+  { key: "oral2", type: "구강검진", round: "2차", label: "30~41개월", startM: 30, endM: 41 , desc: "구강 문진·진찰, 구강 보건교육" },
+  { key: "oral3", type: "구강검진", round: "3차", label: "42~53개월", startM: 42, endM: 53 , desc: "구강 문진·진찰, 구강 보건교육" },
+  { key: "oral4", type: "구강검진", round: "4차", label: "54~65개월", startM: 54, endM: 65 , desc: "구강 문진·진찰, 구강 보건교육" },
 ];
 function checkupRange(c) {
   if (c.start) return { start: c.start(), end: c.end() };
@@ -204,32 +246,52 @@ function nextCheckup() {
 }
 function renderDashCheckup() {
   const next = nextCheckup();
-  if (!next) { $("dashCheckup").innerHTML = "<p>예정된 검진이 없어요.</p>"; return; }
+  if (!next) {
+    $("dashCheckup").innerHTML = `<span class="banner-main">예정된 검진이 없어요</span>`;
+    return;
+  }
   const status = checkupStatus(next.c);
+  const sub = status.cls === "now" ? "지금 받을 수 있는 검진이에요" : "다음 검진이에요";
   $("dashCheckup").innerHTML = `
-    <p class="dash-big">${next.c.type} ${next.c.round} <span class="chip status-${status.cls}">${status.text}</span></p>
-    <p class="muted">${next.c.label} · ${fmtDateObj(next.start)} ~ ${fmtDateObj(next.end)}</p>`;
+    <span class="banner-sub">${sub}</span>
+    <span class="banner-main">${next.c.type} ${next.c.round} · 생후 ${next.c.label}</span>
+    <span class="banner-date">${fmtShort(next.start)} ~ ${fmtShort(next.end)}</span>`;
 }
-function renderCheckups() {
-  $("checkupList").innerHTML = CHECKUPS.map((c) => {
-    const { start, end } = checkupRange(c);
-    const rec = checkupRecords.get(c.key) || {};
-    const status = checkupStatus(c);
-    return `<article class="checkup-card">
-      <div class="checkup-head">
-        <strong>${c.type} ${c.round}</strong>
-        <span class="chip status-${status.cls}">${status.text}</span>
-      </div>
-      <p class="muted">${c.label} · ${fmtDateObj(start)} ~ ${fmtDateObj(end)}</p>
+function checkupCard(c) {
+  const { start, end } = checkupRange(c);
+  const rec = checkupRecords.get(c.key) || {};
+  const status = checkupStatus(c);
+  return `<article class="checkup-card">
+    <div class="checkup-head">
+      <strong>${c.round}<span class="round-label">생후 ${c.label}</span></strong>
+      <span class="chip status-${status.cls}">${status.text}</span>
+    </div>
+    <p class="checkup-desc">${escapeHtml(c.desc || "")}</p>
+    <p class="checkup-range">${fmtShort(start)} ~ ${fmtShort(end)}</p>
+    <button class="mint-btn" type="button" data-checkup-toggle="${c.key}">${rec.completed ? "검진 완료 기록 보기" : "검진 완료 기록"}</button>
+    <div class="checkup-edit" data-checkup-edit="${c.key}" hidden>
       <label class="check-row"><input type="checkbox" data-checkup-done="${c.key}" ${rec.completed ? "checked" : ""} ${checkupTableReady ? "" : "disabled"}><span>검진 완료</span>
-      ${rec.completed && rec.author_email ? `<small class="muted">${escapeHtml(authorLabel(rec.author_email))} 기록</small>` : ""}</label>
+      ${rec.completed && rec.author_email ? `<small>${escapeHtml(authorLabel(rec.author_email))} 기록</small>` : ""}</label>
       <div class="grid two">
         <label>검진일<input type="date" data-checkup-date="${c.key}" value="${escapeHtml(rec.completed_date || "")}" ${checkupTableReady ? "" : "disabled"}></label>
         <label>메모<input type="text" maxlength="300" data-checkup-memo="${c.key}" value="${escapeHtml(rec.memo || "")}" placeholder="예: 발달 양호, 다음 접종 확인" ${checkupTableReady ? "" : "disabled"}></label>
       </div>
       <div class="form-actions"><button class="secondary" type="button" data-checkup-save="${c.key}" ${checkupTableReady ? "" : "disabled"}>저장</button></div>
-    </article>`;
-  }).join("");
+    </div>
+  </article>`;
+}
+function renderCheckups() {
+  const health = CHECKUPS.filter((c) => c.type === "건강검진");
+  const oral = CHECKUPS.filter((c) => c.type === "구강검진");
+  $("checkupList").innerHTML = `
+    <h2 class="checkup-section-title"><span class="sparkle" aria-hidden="true">✦</span> 영유아 건강검진 8회</h2>
+    <div class="checkup-list">${health.map(checkupCard).join("")}</div>
+    <h2 class="checkup-section-title"><span class="sparkle" aria-hidden="true">✦</span> 구강검진 4회</h2>
+    <div class="checkup-list">${oral.map(checkupCard).join("")}</div>`;
+  $("checkupList").querySelectorAll("[data-checkup-toggle]").forEach((btn) => btn.addEventListener("click", () => {
+    const edit = document.querySelector(`[data-checkup-edit="${btn.dataset.checkupToggle}"]`);
+    edit.hidden = !edit.hidden;
+  }));
   $("checkupList").querySelectorAll("[data-checkup-save]").forEach((btn) => btn.addEventListener("click", () => saveCheckup(btn.dataset.checkupSave)));
   $("checkupList").querySelectorAll("[data-checkup-done]").forEach((box) => box.addEventListener("change", () => saveCheckup(box.dataset.checkupDone)));
 }
@@ -267,15 +329,15 @@ function trendSvg(values, unit) {
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(" ");
   return `<svg viewBox="0 0 ${w} ${h}" class="trend-svg" role="img" aria-label="추이 그래프">
-    <polyline points="${points}" fill="none" stroke="#c47b58" stroke-width="2.5" stroke-linecap="round"/>
-    ${values.map((v, i) => { const [x, y] = points.split(" ")[i].split(","); return `<circle cx="${x}" cy="${y}" r="3.5" fill="#54382a"/>`; }).join("")}
+    <polyline points="${points}" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round"/>
+    ${values.map((v, i) => { const [x, y] = points.split(" ")[i].split(","); return `<circle cx="${x}" cy="${y}" r="3.5" fill="#fb923c"/>`; }).join("")}
   </svg><p class="muted small">${min}${unit} → ${max}${unit}</p>`;
 }
 function renderMeasurements() {
   const wrap = $("measureList");
   const chart = $("trendChart");
   if (!growthTablesReady) { chart.innerHTML = ""; wrap.innerHTML = `<div class="empty">${SETUP_NOTICE}</div>`; return; }
-  if (!measurementsCache.length) { chart.innerHTML = ""; wrap.innerHTML = '<div class="empty">아직 성장기록이 없어요.</div>'; return; }
+  if (!measurementsCache.length) { chart.innerHTML = ""; wrap.innerHTML = '<div class="empty"><strong>아직 측정 기록이 없어요</strong>건강검진이나 어린이집 신체측정 결과를 적어두면 성장 곡선이 그려져요.</div>'; return; }
   const chronological = [...measurementsCache].reverse();
   const heights = chronological.filter((m) => m.height_cm).map((m) => Number(m.height_cm));
   const weights = chronological.filter((m) => m.weight_kg).map((m) => Number(m.weight_kg));
@@ -307,6 +369,7 @@ $("measureForm").addEventListener("submit", async (event) => {
   const { error } = await supabaseClient.from("measurements").insert(payload);
   if (error) { setMessage("measureMessage", `저장하지 못했어요: ${error.message}`, true); return; }
   $("measureForm").reset();
+  $("measureForm").hidden = true;
   $("measureDate").value = new Date().toISOString().slice(0, 10);
   setMessage("measureMessage", "저장했어요.");
   await loadGrowth();
@@ -380,10 +443,12 @@ function photoUrl(path) {
   return signedPhotoUrls.get(path) || "";
 }
 function entryCard(entry, withActions) {
+  const url = photoUrl(entry.photo_path);
   return `<article class="entry">
-      ${photoUrl(entry.photo_path) ? `<img src="${escapeHtml(photoUrl(entry.photo_path))}" alt="${escapeHtml(entry.title)} 사진" loading="lazy">` : ""}
+      ${url ? `<img src="${escapeHtml(url)}" alt="${escapeHtml(entry.title)} 사진" loading="lazy">`
+            : `<div class="entry-placeholder"><span class="ph-icon" aria-hidden="true">🖼</span><p>아직 사진이 없어요</p></div>`}
       <div class="entry-body">
-        <div class="entry-meta"><span>${formatDate(entry.date)}</span><span class="chip">${escapeHtml(entry.category)}</span><span class="chip">${escapeHtml(entry.mood)}</span><span>${escapeHtml(authorLabel(entry.author_email))}</span></div>
+        <div class="entry-meta"><span class="chip chip-cat">${escapeHtml(entry.category)}</span><span class="chip chip-mood">${escapeHtml(entry.mood)}</span><span>${formatDate(entry.date)}</span><span>${escapeHtml(authorLabel(entry.author_email))}</span></div>
         <h3>${escapeHtml(entry.title)}</h3>
         <p>${escapeHtml(entry.body || "")}</p>
         ${withActions ? `<div class="entry-actions">
@@ -461,6 +526,42 @@ async function deleteEntry(id) {
   await loadEntries();
 }
 
+/* ---------- 프로필 사진 (비공개 버킷 profile.jpg) ---------- */
+async function loadProfilePhoto() {
+  try {
+    const { data, error } = await supabaseClient.storage.from("diary-photos").createSignedUrl("profile.jpg", 60 * 60);
+    if (error || !data?.signedUrl) throw error || new Error("no profile");
+    $("profilePhoto").src = data.signedUrl;
+    $("profilePhoto").hidden = false;
+    $("profileFallback").hidden = true;
+  } catch {
+    $("profilePhoto").hidden = true;
+    $("profileFallback").hidden = false;
+  }
+}
+$("profileEditButton").addEventListener("click", () => $("profilePhotoInput").click());
+$("profilePhotoInput").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  setMessage("profileMessage", "프로필 사진을 올리는 중이에요.");
+  try {
+    const blob = await resizePhoto(file);
+    const { error } = await supabaseClient.storage.from("diary-photos")
+      .upload("profile.jpg", blob, { contentType: "image/jpeg", upsert: true });
+    if (error) throw error;
+    setMessage("profileMessage", "");
+    await loadProfilePhoto();
+  } catch (error) {
+    setMessage("profileMessage", `프로필 사진을 올리지 못했어요: ${error.message}`, true);
+  }
+});
+$("measureToggle").addEventListener("click", () => {
+  const form = $("measureForm");
+  form.hidden = !form.hidden;
+  if (!form.hidden) form.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
 /* ---------- 세션/인증 ---------- */
 async function handleSession(session) {
   currentUser = session?.user || null;
@@ -480,7 +581,7 @@ async function handleSession(session) {
     renderInfo();
     renderCheckups();
     renderDashCheckup();
-    await Promise.all([loadEntries(), loadGrowth(), loadCheckups()]);
+    await Promise.all([loadEntries(), loadGrowth(), loadCheckups(), loadProfilePhoto()]);
   } catch (error) {
     show("authView");
     setMessage("authMessage", `접근 권한을 확인하지 못했어요: ${error.message}`, true);

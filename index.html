@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f0e6">
+  <meta name="theme-color" content="#0d1512">
   <title>재이의 성장일기</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -11,21 +11,15 @@
 </head>
 <body>
   <main class="shell">
-    <header class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">아빠와 엄마가 함께 쓰는</p>
-        <h1>재이의 성장일기</h1>
-        <p class="profile">재이 · <span id="ageText">개월 수 계산 중</span></p>
-      </div>
-      <div class="hero-badge" aria-hidden="true"><span id="ageNumber">–</span><small>개월</small></div>
-    </header>
-
-    <section id="setupView" class="panel setup" hidden>
+    <section id="setupView" class="panel auth-card" hidden>
+      <h1 class="auth-title">재이의 성장일기</h1>
       <h2>연결 설정이 필요해요</h2>
-      <p>Supabase 프로젝트를 만든 뒤 <code>config.js</code>에 프로젝트 URL과 anon key를 넣어주세요.</p>
+      <p class="muted">Supabase 프로젝트를 만든 뒤 <code>config.js</code>에 프로젝트 URL과 anon key를 넣어주세요.</p>
     </section>
 
-    <section id="authView" class="panel auth" hidden>
+    <section id="authView" class="panel auth-card" hidden>
+      <p class="eyebrow">아빠와 엄마가 함께 쓰는</p>
+      <h1 class="auth-title">재이의 성장일기</h1>
       <h2 id="authTitle">로그인</h2>
       <p class="muted">허용된 아빠·엄마 계정만 일기를 볼 수 있어요.</p>
       <form id="authForm">
@@ -37,62 +31,67 @@
       <p id="authMessage" class="message" role="status"></p>
     </section>
 
-    <section id="deniedView" class="panel" hidden>
+    <section id="deniedView" class="panel auth-card" hidden>
+      <h1 class="auth-title">재이의 성장일기</h1>
       <h2>아직 허용되지 않은 계정이에요</h2>
-      <p><strong id="deniedEmail"></strong> 계정은 가족 허용 목록에 없어 기록을 볼 수 없습니다. 관리자에게 이메일을 알려주세요.</p>
+      <p class="muted"><strong id="deniedEmail"></strong> 계정은 가족 허용 목록에 없어 기록을 볼 수 없습니다. 관리자에게 이메일을 알려주세요.</p>
       <button class="secondary" id="deniedLogout" type="button">로그아웃</button>
     </section>
 
     <section id="appView" hidden>
       <div class="toolbar">
-        <div><strong id="userEmail"></strong><span>님으로 로그인 중</span></div>
-        <div class="toolbar-actions">
-          <button class="secondary" id="logoutButton" type="button">로그아웃</button>
-        </div>
+        <div class="toolbar-user"><strong id="userEmail"></strong><span>님으로 로그인 중</span></div>
+        <button class="secondary small-btn" id="logoutButton" type="button">로그아웃</button>
       </div>
-
-      <nav class="tabs" role="tablist" aria-label="앱 메뉴">
-        <button type="button" role="tab" data-tab="home" class="tab active">홈</button>
-        <button type="button" role="tab" data-tab="diary" class="tab">성장일기</button>
-        <button type="button" role="tab" data-tab="growth" class="tab">성장기록</button>
-        <button type="button" role="tab" data-tab="checkup" class="tab">건강검진</button>
-        <button type="button" role="tab" data-tab="info" class="tab">육아정보</button>
-      </nav>
 
       <!-- 홈 대시보드 -->
       <div id="tab-home" class="tab-panel">
-        <div class="dash-grid">
-          <article class="panel dash-card profile-card">
-            <h2>재이 프로필</h2>
-            <dl class="profile-list">
-              <div><dt>이름</dt><dd>재이</dd></div>
-              <div><dt>생년월일</dt><dd>2025년 4월 21일</dd></div>
-              <div><dt>현재</dt><dd id="dashAge">계산 중</dd></div>
-              <div><dt>어린이집</dt><dd>아이온어린이집 아기새반</dd></div>
-            </dl>
-          </article>
-          <article class="panel dash-card">
-            <h2>다음 건강검진</h2>
-            <div id="dashCheckup" class="dash-body">불러오는 중이에요.</div>
-            <button class="text-button" type="button" data-goto="checkup">검진 일정 전체 보기 →</button>
-          </article>
-          <article class="panel dash-card">
-            <h2>오늘의 놀이 추천</h2>
-            <div id="dashPlay" class="dash-body"></div>
-            <button class="text-button" type="button" data-goto="info">개월별 육아정보 보기 →</button>
-          </article>
-          <article class="panel dash-card">
-            <h2>최근 키·몸무게</h2>
-            <div id="dashMeasure" class="dash-body">불러오는 중이에요.</div>
-            <button class="text-button" type="button" data-goto="growth">성장기록 보기 →</button>
-          </article>
+        <article class="hero-card">
+          <img id="profilePhoto" class="hero-photo" alt="재이 프로필 사진" hidden>
+          <div id="profileFallback" class="hero-fallback" aria-hidden="true"><span>재이</span></div>
+          <button class="profile-edit" id="profileEditButton" type="button">✎ 프로필</button>
+          <input id="profilePhotoInput" type="file" accept="image/*" hidden>
+          <div class="hero-overlay">
+            <h1>재이의 성장일기</h1>
+            <p>아이온어린이집 · 아기새반</p>
+          </div>
+        </article>
+        <p id="profileMessage" class="message" role="status"></p>
+
+        <div class="stat-grid">
+          <article class="stat-card"><strong class="stat-teal" id="statAge">–</strong><span>지금 나이</span></article>
+          <article class="stat-card"><strong class="stat-orange" id="statDays">D+–</strong><span>태어난 지</span></article>
+          <article class="stat-card"><strong class="stat-yellow" id="statMilestones">0/24</strong><span>발달 이정표</span></article>
         </div>
-        <div class="list-head"><h2>최근 기록</h2><button class="text-button" type="button" data-goto="diary">성장일기 전체 보기 →</button></div>
-        <div id="dashEntries" class="entries compact"></div>
+
+        <button class="checkup-banner" type="button" data-goto="checkup">
+          <span class="banner-icon" aria-hidden="true">🗓</span>
+          <span class="banner-text" id="dashCheckup">검진 일정을 불러오는 중이에요.</span>
+          <span class="banner-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <article class="panel play-card">
+          <h2><span class="sparkle" aria-hidden="true">✦</span> <span id="dashPlayTitle">오늘의 놀이</span></h2>
+          <div id="dashPlay"></div>
+          <button class="text-button mint-link" type="button" data-goto="info" id="dashPlayLink">놀이·학습 더 보기 →</button>
+        </article>
+
+        <article class="panel measure-summary">
+          <h2>최근 키·몸무게</h2>
+          <div id="dashMeasure" class="dash-body">불러오는 중이에요.</div>
+          <button class="text-button mint-link" type="button" data-goto="growth">성장기록 보기 →</button>
+        </article>
+
+        <div class="list-head">
+          <h2><span class="head-icon" aria-hidden="true">▤</span> 최근 기록</h2>
+          <button class="orange-btn" type="button" data-goto="diary">+ 기록하기</button>
+        </div>
+        <div id="dashEntries" class="entries"></div>
       </div>
 
       <!-- 성장일기 -->
       <div id="tab-diary" class="tab-panel" hidden>
+        <div class="page-head"><h1>성장일기</h1></div>
         <form id="entryForm" class="panel entry-form">
           <h2 id="formTitle">새 기록 남기기</h2>
           <input id="entryId" type="hidden">
@@ -118,15 +117,19 @@
           </div>
         </form>
 
-        <div class="list-head"><h2>함께 쌓인 날들</h2><button class="text-button" id="refreshButton" type="button">새로고침</button></div>
+        <div class="list-head"><h2>함께 쌓인 날들</h2><button class="text-button mint-link" id="refreshButton" type="button">새로고침</button></div>
         <p id="listMessage" class="message" role="status"></p>
         <div id="entries" class="entries"></div>
       </div>
 
       <!-- 성장기록 -->
       <div id="tab-growth" class="tab-panel" hidden>
+        <div class="page-head row">
+          <h1>성장기록</h1>
+          <button class="orange-btn" id="measureToggle" type="button">+ 측정 추가</button>
+        </div>
         <p id="growthNotice" class="notice" hidden></p>
-        <form id="measureForm" class="panel entry-form">
+        <form id="measureForm" class="panel entry-form" hidden>
           <h2>키·몸무게 기록하기</h2>
           <div class="grid three">
             <label>날짜<input id="measureDate" type="date" required></label>
@@ -137,14 +140,12 @@
           <p id="measureMessage" class="message" role="status"></p>
           <div class="form-actions"><button class="primary" type="submit">성장기록 저장</button></div>
         </form>
-        <section class="panel trend-panel">
-          <h2>성장 추이</h2>
-          <div id="trendChart" class="trend-chart"></div>
-          <div id="measureList" class="measure-list"></div>
-        </section>
-        <section class="panel milestone-panel">
-          <h2>발달 이정표 체크리스트</h2>
-          <p class="muted">아빠·엄마가 함께 체크하는 목록이에요. 아이마다 속도가 다르니 참고용으로만 봐주세요.</p>
+        <div id="trendChart" class="trend-chart"></div>
+        <div id="measureList" class="measure-list"></div>
+
+        <section class="milestone-panel">
+          <h2 class="section-title"><span class="sparkle" aria-hidden="true">✦</span> 발달 이정표 (<span id="milestoneCount">0/24</span>)</h2>
+          <p class="muted">아이마다 속도가 달라요. 해낸 날을 체크해 두는 용도로만 봐주세요.</p>
           <p id="milestoneMessage" class="message" role="status"></p>
           <div id="milestones"></div>
         </section>
@@ -152,25 +153,45 @@
 
       <!-- 건강검진 -->
       <div id="tab-checkup" class="tab-panel" hidden>
+        <div class="page-head"><h1>건강검진</h1></div>
+        <p class="page-desc">국민건강보험공단 영유아 건강검진은 생후 14일부터 71개월까지 총 8회, 구강검진은 4회예요. 검진 기간 안에만 받을 수 있으니 시기를 놓치지 마세요. 발달선별검사지는 3차(9~12개월)부터 작성해요.</p>
         <p id="checkupNotice" class="notice" hidden></p>
-        <section class="panel">
-          <h2>영유아 건강검진 일정</h2>
-          <p class="muted">생년월일(2025년 4월 21일) 기준 국민건강보험공단 영유아 건강검진 8차·구강검진 4차 기간이에요. 완료 체크와 메모는 아빠·엄마가 함께 공유합니다.</p>
-          <p id="checkupMessage" class="message" role="status"></p>
-          <div id="checkupList" class="checkup-list"></div>
-          <p class="muted small">출처: <a href="https://www.nhis.or.kr/nhis/policy/wbhada20400m01.do" target="_blank" rel="noopener">국민건강보험공단 건강검진 실시기준</a> · 정확한 대상 기간은 공단 안내를 확인하세요.</p>
-        </section>
+        <p id="checkupMessage" class="message" role="status"></p>
+        <div id="checkupList"></div>
+        <p class="muted small">출처: <a href="https://www.nhis.or.kr/nhis/policy/wbhada20400m01.do" target="_blank" rel="noopener">국민건강보험공단 건강검진 실시기준</a> · 정확한 대상 기간은 공단 안내를 확인하세요.</p>
       </div>
 
       <!-- 육아정보 -->
       <div id="tab-info" class="tab-panel" hidden>
-        <section class="panel">
-          <h2>개월별 육아정보</h2>
-          <p class="muted">0~48개월 구간별 발달·놀이·학습법 정리예요. 재이의 현재 구간이 펼쳐져 있습니다.</p>
-          <div id="infoList"></div>
-          <p class="muted small">일반적인 발달 참고 정보이며, 걱정되는 점이 있으면 소아청소년과·건강검진 상담에서 확인하세요.</p>
-        </section>
+        <div class="page-head"><h1>육아·놀이·학습 정보</h1></div>
+        <p class="page-desc" id="infoIntro"></p>
+        <div id="infoChips" class="info-chips" role="tablist" aria-label="개월 구간"></div>
+        <div id="infoList"></div>
+        <p class="muted small">일반적인 발달 참고 정보이며, 걱정되는 점이 있으면 소아청소년과·건강검진 상담에서 확인하세요.</p>
       </div>
+
+      <nav class="tabbar" role="tablist" aria-label="앱 메뉴">
+        <button type="button" role="tab" data-tab="home" class="tab active">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>홈</span>
+        </button>
+        <button type="button" role="tab" data-tab="diary" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 16.2s-3.2-1.9-3.2-4.1c0-1.1.8-2 1.9-2 .6 0 1 .3 1.3.7.3-.4.7-.7 1.3-.7 1.1 0 1.9.9 1.9 2 0 2.2-3.2 4.1-3.2 4.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span>성장일기</span>
+        </button>
+        <button type="button" role="tab" data-tab="growth" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="1.6" transform="rotate(-38 12 12)" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 13.4l1.6-1.6M11 15.2l1.6-1.6M13.8 17l1.6-1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>성장기록</span>
+        </button>
+        <button type="button" role="tab" data-tab="checkup" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v5a4 4 0 0 0 8 0v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 16.5v1.2a4.3 4.3 0 0 0 8.6 0V16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.6" cy="13.4" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>건강검진</span>
+        </button>
+        <button type="button" role="tab" data-tab="info" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18.5h5M10.5 21h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.6.5-1 1.1-1.1 2.2h-5c-.1-1.1-.5-1.7-1.1-2.2A6 6 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>육아정보</span>
+        </button>
+      </nav>
     </section>
   </main>
   <script src="app.js"></script>
