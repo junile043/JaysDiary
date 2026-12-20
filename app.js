@@ -146,7 +146,6 @@ async function deleteEntry(id) {
   await loadEntries();
 }
 
-
 async function handleSession(session) {
   currentUser = session?.user || null;
   if (!currentUser) { show("authView"); return; }
@@ -191,7 +190,11 @@ $("authForm").addEventListener("submit", async (event) => {
   setMessage("authMessage", authMode === "login" ? "로그인 중이에요." : "계정을 만드는 중이에요.");
   const result = authMode === "login"
     ? await supabaseClient.auth.signInWithPassword({ email, password })
-    : await supabaseClient.auth.signUp({ email, password });
+    : await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: window.location.origin + window.location.pathname },
+      });
   if (result.error) { setMessage("authMessage", result.error.message, true); return; }
   if (authMode === "signup" && !result.data.session) setMessage("authMessage", "확인 메일을 보냈어요. 메일의 링크를 누른 뒤 로그인해주세요.");
 });
