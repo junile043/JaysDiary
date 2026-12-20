@@ -483,9 +483,9 @@ async function resizePhoto(file) {
   return new Promise((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("사진을 압축하지 못했어요.")), "image/jpeg", 0.86));
 }
 async function uploadPhoto(file) {
-  const blob = await resizePhoto(file);
+  const { blob, contentType } = await preparePhoto(file);
   const path = `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.jpg`;
-  const { error } = await supabaseClient.storage.from("diary-photos").upload(path, blob, { contentType: "image/jpeg", upsert: false });
+  const { error } = await supabaseClient.storage.from("diary-photos").upload(path, blob, { contentType, upsert: false });
   if (error) throw error;
   return path;
 }
@@ -527,32 +527,63 @@ async function deleteEntry(id) {
 }
 
 /* ---------- 프로필 사진 (비공개 버킷 profile.jpg) ---------- */
+let profileObjectUrl = null;
+function showProfilePhoto(src) {
+  const img = $("profilePhoto");
+  img.src = src;
+  img.hidden = false;
+  $("profileFallback").hidden = true;
+}
 async function loadProfilePhoto() {
   try {
-    const { data, error } = await supabaseClient.storage.from("diary-photos").createSignedUrl("profile.jpg", 60 * 60);
-    if (error || !data?.signedUrl) throw error || new Error("no profile");
-    $("profilePhoto").src = data.signedUrl;
-    $("profilePhoto").hidden = false;
-    $("profileFallback").hidden = true;
+    // signed URL 캐시로 옛 사진이 보이지 않도록 파일을 직접 받아 표시합니다.
+    const { data, error } = await supabaseClient.storage.from("diary-photos").download("profile.jpg");
+    if (error || !data) throw error || new Error("no profile");
+    if (profileObjectUrl) URL.revokeObjectURL(profileObjectUrl);
+    profileObjectUrl = URL.createObjectURL(data);
+    showProfilePhoto(profileObjectUrl);
   } catch {
     $("profilePhoto").hidden = true;
     $("profileFallback").hidden = false;
+  }
+}
+async function preparePhoto(file) {
+  try {
+    return { blob: await resizePhoto(file), contentType: "image/jpeg" };
+  } catch {
+    // iOS HEIC 등으로 압축이 실패하면 원본을 그대로 올립니다.
+    return { blob: file, contentType: file.type || "image/jpeg" };
   }
 }
 $("profilePhotoInput").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   event.target.value = "";
   if (!file) return;
+  const label = $("profileEditLabel");
+  const originalLabel = label.textContent;
+  label.textContent = "올리는 중…";
+  label.classList.add("busy");
   setMessage("profileMessage", "프로필 사진을 올리는 중이에요.");
+  // 업로드 전에도 선택한 사진을 즉시 보여줍니다.
+  try { showProfilePhoto(URL.createObjectURL(file)); } catch {}
   try {
-    const blob = await resizePhoto(file);
-    const { error } = await supabaseClient.storage.from("diary-photos")
-      .upload("profile.jpg", blob, { contentType: "image/jpeg", upsert: true });
+    const { blob, contentType } = await preparePhoto(file);
+    const bucket = supabaseClient.storage.from("diary-photos");
+    let { error } = await bucket.upload("profile.jpg", blob, { contentType, upsert: true, cacheControl: "0" });
+    if (error) {
+      // upsert(update 정책)가 막히면 지우고 새로 올립니다.
+      await bucket.remove(["profile.jpg"]);
+      ({ error } = await bucket.upload("profile.jpg", blob, { contentType, upsert: false, cacheControl: "0" }));
+    }
     if (error) throw error;
-    setMessage("profileMessage", "");
+    setMessage("profileMessage", "프로필 사진을 바꿨어요.");
     await loadProfilePhoto();
   } catch (error) {
-    setMessage("profileMessage", `프로필 사진을 올리지 못했어요: ${error.message}`, true);
+    setMessage("profileMessage", `프로필 사진을 올리지 못했어요: ${error.message || error}`, true);
+    await loadProfilePhoto();
+  } finally {
+    label.textContent = originalLabel;
+    label.classList.remove("busy");
   }
 });
 $("measureToggle").addEventListener("click", () => {

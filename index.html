@@ -53,14 +53,14 @@
         <article class="hero-card">
           <img id="profilePhoto" class="hero-photo" alt="재이 프로필 사진" hidden>
           <div id="profileFallback" class="hero-fallback" aria-hidden="true"><span>재이</span></div>
-          <label class="profile-edit" for="profilePhotoInput">✎ 프로필</label>
+          <label class="profile-edit" id="profileEditLabel" for="profilePhotoInput">✎ 프로필</label>
           <input id="profilePhotoInput" type="file" accept="image/*" class="visually-hidden-input">
           <div class="hero-overlay">
             <h1>재이의 성장일기</h1>
             <p>아이온어린이집 · 아기새반</p>
           </div>
         </article>
-        <p id="profileMessage" class="message" role="status"></p>
+        <p id="profileMessage" class="message profile-message" role="status" aria-live="polite"></p>
 
         <div class="stat-grid">
           <article class="stat-card"><strong class="stat-teal" id="statAge">–</strong><span>지금 나이</span></article>
