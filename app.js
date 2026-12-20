@@ -497,6 +497,7 @@ function resetForm() {
   $("saveButton").textContent = "기록 저장";
   $("cancelEdit").hidden = true;
   $("photoPreviewWrap").hidden = true;
+  $("entryPhotoText").textContent = "사진 선택";
   editingPhotoPath = null;
   setMessage("formMessage", "");
 }
@@ -560,8 +561,9 @@ $("profilePhotoInput").addEventListener("change", async (event) => {
   event.target.value = "";
   if (!file) return;
   const label = $("profileEditLabel");
-  const originalLabel = label.textContent;
-  label.textContent = "올리는 중…";
+  const labelText = $("profileEditText");
+  const originalLabel = labelText.textContent;
+  labelText.textContent = "올리는 중…";
   label.classList.add("busy");
   setMessage("profileMessage", "프로필 사진을 올리는 중이에요.");
   // 업로드 전에도 선택한 사진을 즉시 보여줍니다.
@@ -582,7 +584,7 @@ $("profilePhotoInput").addEventListener("change", async (event) => {
     setMessage("profileMessage", `프로필 사진을 올리지 못했어요: ${error.message || error}`, true);
     await loadProfilePhoto();
   } finally {
-    label.textContent = originalLabel;
+    labelText.textContent = originalLabel;
     label.classList.remove("busy");
   }
 });
@@ -659,6 +661,7 @@ $("cancelEdit").addEventListener("click", resetForm);
 $("entryPhoto").addEventListener("change", (event) => {
   const file = event.target.files[0];
   if (!file) return;
+  $("entryPhotoText").textContent = file.name || "사진 선택됨";
   $("photoPreview").src = URL.createObjectURL(file);
   $("photoPreviewWrap").hidden = false;
 });

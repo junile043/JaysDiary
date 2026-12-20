@@ -7,7 +7,7 @@
   <title>재이의 성장일기</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -53,8 +53,7 @@
         <article class="hero-card">
           <img id="profilePhoto" class="hero-photo" alt="재이 프로필 사진" hidden>
           <div id="profileFallback" class="hero-fallback" aria-hidden="true"><span>재이</span></div>
-          <label class="profile-edit" id="profileEditLabel" for="profilePhotoInput">✎ 프로필</label>
-          <input id="profilePhotoInput" type="file" accept="image/*" class="visually-hidden-input">
+          <label class="profile-edit" id="profileEditLabel"><span id="profileEditText">✎ 프로필</span><input id="profilePhotoInput" type="file" accept="image/*" class="overlay-file-input" aria-label="프로필 사진 선택"></label>
           <div class="hero-overlay">
             <h1>재이의 성장일기</h1>
             <p>아이온어린이집 · 아기새반</p>
@@ -110,7 +109,7 @@
             <label>기분
               <select id="entryMood"><option>행복</option><option>평온</option><option>호기심</option><option>집중</option><option>수줍음</option><option>신남</option><option>졸림</option></select>
             </label>
-            <label>사진<input id="entryPhoto" type="file" accept="image/*"></label>
+            <label>사진<span class="file-picker"><span class="file-picker-text" id="entryPhotoText">사진 선택</span><input id="entryPhoto" type="file" accept="image/*" class="overlay-file-input" aria-label="기록 사진 선택"></span></label>
           </div>
           <label>글<textarea id="entryBody" rows="4" maxlength="4000" placeholder="사진 속 재이의 모습과 감정을 짧게 남겨보세요."></textarea></label>
           <div id="photoPreviewWrap" hidden><img id="photoPreview" alt="선택한 사진 미리보기"></div>
