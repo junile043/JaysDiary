@@ -183,6 +183,8 @@ const PLACE_CATEGORIES = [
   { key: "kidscafe", label: "키즈카페" },
   { key: "pool", label: "유아수영장" },
   { key: "shop", label: "유아용품점" },
+  { key: "sejong", label: "세종 인근 나들이" },
+  { key: "nation", label: "전국 나들이" },
 ];
 const PLACES = [
   { cat: "kidscafe", name: "우리끼리 키즈카페 블럭마을 대평점", area: "대평동", address: "세종 대평로 71 4층", phone: "1899-3635", hours: "무인 대관 · 예약제", price: "", note: "집에서 가장 가까운 무인 대관 키즈카페. 예약한 시간에만 우리 가족이 이용해요." },
@@ -200,6 +202,24 @@ const PLACES = [
   { cat: "shop", name: "아가방 나성점", area: "나성동", address: "세종 나성로 96 더센트럴 3층 331호", phone: "", hours: "", price: "", note: "유아 의류 매장. 여민전 가맹점." },
   { cat: "shop", name: "압소바해피랜드 홈플러스세종점", area: "어진동", address: "세종 절재로 154 홈플러스세종점 2층", phone: "", hours: "", price: "", note: "유아 의류. 홈플러스 세종점 임시휴업 중이라 방문 전 영업 여부를 꼭 확인하세요." },
   { cat: "shop", name: "토이박사 세종점", area: "장군면", address: "세종 장군면 월현윗길 178", phone: "", hours: "", price: "", note: "창고형 장난감 할인매장. 규모가 크고 할인 품목이 많아요." },
+  { cat: "sejong", name: "국립어린이박물관", area: "세종동", address: "세종 어울누리로 130 국립박물관단지", phone: "", hours: "화~일 09:30~17:30 · 월요일 휴관 · 회차제", price: "상설전시 무료 · 기획전시 2,000원", note: "아이를 위해 지은 국립 박물관. 사전 예약 필수, 관람일 30일 전부터 예약해요." },
+  { cat: "sejong", name: "국립세종수목원", area: "세종동", address: "세종 수목원로 136", phone: "", hours: "3~10월 09:00~18:00 · 11~2월 09:00~17:00 · 월요일 휴관", price: "성인 5,000원 · 청소년 4,000원 · 어린이 3,000원", note: "사계절전시온실이 있어 겨울에도 초록을 볼 수 있어요. 유모차 대여 가능." },
+  { cat: "sejong", name: "세종호수공원", area: "세종동", address: "세종 다솜로 216", phone: "", hours: "05:00~23:00 · 연중무휴", price: "무료", note: "테마섬 5개와 물놀이섬, 모래해변이 있는 인공호수 공원. 유모차 산책하기 좋아요." },
+  { cat: "sejong", name: "금강보행교(이응다리)", area: "세종동", address: "세종 세종동 금강보행교", phone: "", hours: "06:00~23:00 · 연중무휴", price: "무료", note: "호수공원·수목원과 함께 묶기 좋은 산책 코스. 야경이 예뻐요." },
+  { cat: "sejong", name: "베어트리파크", area: "전동면", address: "세종 전동면 신송로 217", phone: "044-866-7766", hours: "3~11월 09:00~19:00(금~일 20:00) · 12~2월 10:00~19:00(금~일 20:00)", price: "성인 13,000원 · 청소년 11,000원 · 어린이 9,000원 · 36개월 미만 무료", note: "반달곰·불곰과 수목원이 함께 있는 곳. 곰 먹이주기 체험, 유모차 대여 3,000원." },
+  { cat: "sejong", name: "국립중앙과학관", area: "대전 유성구", address: "대전 유성구 대덕대로 481", phone: "042-601-7979", hours: "09:30~17:30 · 월요일 휴관", price: "상설전시 무료 · 일부 체험관 유료", note: "6세 이하를 위한 꿈아띠체험관과 야외 공룡 동산이 있어요." },
+  { cat: "sejong", name: "대전오월드", area: "대전 중구", address: "대전 중구 사정공원로 70", phone: "", hours: "", price: "시즌별 상이 · 홈페이지 확인", note: "동물원·놀이공원·플라워랜드가 함께 있는 테마파크. 사파리 체험은 오전이 좋아요." },
+  { cat: "sejong", name: "대전 엑스포 아쿠아리움", area: "대전 유성구", address: "대전 유성구 엑스포로 1 대전신세계 Art&Science", phone: "", hours: "", price: "", note: "실내 아쿠아리움이라 날씨 걱정 없이 가기 좋아요. 수유실 있음." },
+  { cat: "sejong", name: "한밭수목원", area: "대전 서구", address: "대전 서구 둔산대로 169", phone: "", hours: "", price: "무료", note: "넓고 걷기 좋은 도심 수목원. 엑스포 일대와 묶어 산책하기 좋아요." },
+  { cat: "nation", name: "에버랜드", area: "경기 용인", address: "경기 용인시 처인구 포곡읍 에버랜드로 199", phone: "", hours: "시즌별 상이 · 홈페이지 확인", price: "시즌별 상이", note: "동물원·사파리·놀이기구를 하루 종일. 유모차 대여와 수유실이 잘 갖춰져 있어요." },
+  { cat: "nation", name: "롯데월드 아쿠아리움", area: "서울 송파", address: "서울 송파구 올림픽로 300 롯데월드몰", phone: "", hours: "", price: "", note: "서울에서 가장 큰 아쿠아리움 중 하나. 롯데월드·전망대와 묶기 좋아요." },
+  { cat: "nation", name: "코엑스아쿠아리움", area: "서울 강남", address: "서울 강남구 영동대로 513 코엑스", phone: "", hours: "", price: "", note: "도심 실내 나들이. 별마당도서관과 함께 보기 좋아요." },
+  { cat: "nation", name: "국립중앙박물관 어린이박물관", area: "서울 용산", address: "서울 용산구 서빙고로 137", phone: "", hours: "회차제 · 사전 예약", price: "무료", note: "놀이로 배우는 어린이 전용 박물관. 예약이 빨리 차니 미리 잡으세요." },
+  { cat: "nation", name: "서울대공원 동물원", area: "경기 과천", address: "경기 과천시 대공원광장로 102", phone: "", hours: "", price: "", note: "넓은 동물원과 식물원. 코끼리열차·리프트로 이동해요." },
+  { cat: "nation", name: "아쿠아플라넷 제주", area: "제주 서귀포", address: "제주 서귀포시 성산읍 섭지코지로 95", phone: "", hours: "", price: "", note: "국내 최대급 아쿠아리움. 성산일출봉과 함께 묶는 코스예요." },
+  { cat: "nation", name: "SEA LIFE 부산아쿠아리움", area: "부산 해운대", address: "부산 해운대구 해운대해변로 266", phone: "", hours: "", price: "", note: "해운대 해변 바로 앞 아쿠아리움. 해변 산책과 함께 좋아요." },
+  { cat: "nation", name: "전주동물원", area: "전북 전주", address: "전북 전주시 덕진구 소리로 68", phone: "", hours: "", price: "", note: "벚꽃 시즌이 특히 예쁜 동물원. 한옥마을과 묶기 좋아요." },
+  { cat: "nation", name: "경주월드", area: "경북 경주", address: "경북 경주시 보문로 544", phone: "", hours: "시즌별 상이", price: "시즌별 상이", note: "보문단지 테마파크. 어린아이용 놀이기구 구역이 따로 있어요." },
 ];
 let selectedPlaceCat = "all";
 function renderPlaces() {
