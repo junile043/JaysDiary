@@ -234,3 +234,5 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .place-btn{background:var(--mint);color:var(--mint-ink);font-weight:750;text-decoration:none;border-radius:999px;padding:10px 18px}
 .place-btn.secondary-link{background:var(--card3);color:var(--ink)}
 .tabbar .tab{font-size:.78rem}
+
+.place-channel{margin:6px 0 0;color:var(--orange-soft);font-weight:700;font-size:.92rem}

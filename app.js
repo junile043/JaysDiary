@@ -221,12 +221,12 @@ const PLACES = [
   { cat: "nation", name: "SEA LIFE 부산아쿠아리움", area: "부산 해운대", address: "부산 해운대구 해운대해변로 266", phone: "", hours: "", price: "", note: "해운대 해변 바로 앞 아쿠아리움. 해변 산책과 함께 좋아요." },
   { cat: "nation", name: "전주동물원", area: "전북 전주", address: "전북 전주시 덕진구 소리로 68", phone: "", hours: "", price: "", note: "벚꽃 시즌이 특히 예쁜 동물원. 한옥마을과 묶기 좋아요." },
   { cat: "nation", name: "경주월드", area: "경북 경주", address: "경북 경주시 보문로 544", phone: "", hours: "시즌별 상이", price: "시즌별 상이", note: "보문단지 테마파크. 어린아이용 놀이기구 구역이 따로 있어요." },
-  { cat: "social", name: "한수농원", area: "세종 전동면", address: "세종 전동면 상석곡길 79-23", phone: "0507-1368-8287", hours: "10:00~22:00 · 네이버 예약", price: "시간제 · 36개월 미만 무료(소셜 후기 기준)", note: "인스타·스레드에서 화제인 세종 체험농원. 온수풀·모래놀이·텃밭 수확·바베큐까지 하루 코스예요.", source: "https://www.instagram.com/reel/DOYdKhsDzTH/" },
-  { cat: "social", name: "대전 키즈풀 풀마망", area: "대전 서구 도안동", address: "대전 서구 용소로43번길 61", phone: "0507-1370-4179", hours: "오전권/오후권 예약제", price: "평일 오전 160,000원~ · 오후 180,000원~", note: "인스타에서 자주 보이는 프라이빗 키즈풀. 36도 온수, 수건·가운·방수기저귀 구비.", source: "https://www.instagram.com/reel/DeOFzy6TGAp/" },
-  { cat: "social", name: "가평 아이와힐 키즈풀빌라", area: "경기 가평", address: "경기 가평군 청평면 경춘로 749-69", phone: "010-9263-7508", hours: "체크인 15:00 · 체크아웃 11:00", price: "시즌별 상이", note: "인스타 후기가 많은 키즈풀빌라. 객실 정글짐과 개별 온수풀, 야외수영장이 있어요.", source: "https://www.instagram.com/reel/DaFdk7-Pg7S/" },
-  { cat: "social", name: "워커힐 포레스트파크", area: "서울 광진", address: "서울 광진구 워커힐로 177 그랜드 워커힐 서울", phone: "", hours: "시즌 운영 · 홈페이지 확인", price: "", note: "소셜에서 아이 동반 글램핑으로 화제인 곳. 숲속에서 낮부터 저녁까지 놀기 좋아요.", source: "https://www.instagram.com/p/DM68ZhmJuzb/" },
-  { cat: "social", name: "대한목장 홀리랜드", area: "제주 서귀포", address: "제주 서귀포시 남원읍 하례로620번길 19", phone: "", hours: "", price: "", note: "인스타 감성 사진으로 유명한 제주 목장 카페. 아이와 산책하며 사진 찍기 좋아요.", source: "https://www.instagram.com/p/DQ1R8CkCdwy/" },
-  { cat: "social", name: "루원시티 퍼플주니어 키즈카페", area: "인천 서구", address: "인천 서구 루원시티", phone: "", hours: "", price: "", note: "보라색 테마 실내놀이터로 소셜 후기가 많은 키즈카페. 정확한 주소는 지도에서 확인하세요.", source: "https://www.instagram.com/reel/DXk8gXhk1XQ/" },
+  { cat: "social", name: "한수농원", channel: "인스타그램·스레드", area: "세종 전동면", address: "세종 전동면 상석곡길 79-23", phone: "0507-1368-8287", hours: "10:00~22:00 · 네이버 예약", price: "시간제 · 36개월 미만 무료(소셜 후기 기준)", note: "인스타·스레드에서 화제인 세종 체험농원. 온수풀·모래놀이·텃밭 수확·바베큐까지 하루 코스예요.", source: "https://www.instagram.com/reel/DOYdKhsDzTH/" },
+  { cat: "social", name: "대전 키즈풀 풀마망", channel: "인스타그램", area: "대전 서구 도안동", address: "대전 서구 용소로43번길 61", phone: "0507-1370-4179", hours: "오전권/오후권 예약제", price: "평일 오전 160,000원~ · 오후 180,000원~", note: "인스타에서 자주 보이는 프라이빗 키즈풀. 36도 온수, 수건·가운·방수기저귀 구비.", source: "https://www.instagram.com/reel/DeOFzy6TGAp/" },
+  { cat: "social", name: "가평 아이와힐 키즈풀빌라", channel: "인스타그램", area: "경기 가평", address: "경기 가평군 청평면 경춘로 749-69", phone: "010-9263-7508", hours: "체크인 15:00 · 체크아웃 11:00", price: "시즌별 상이", note: "인스타 후기가 많은 키즈풀빌라. 객실 정글짐과 개별 온수풀, 야외수영장이 있어요.", source: "https://www.instagram.com/reel/DaFdk7-Pg7S/" },
+  { cat: "social", name: "워커힐 포레스트파크", channel: "인스타그램", area: "서울 광진", address: "서울 광진구 워커힐로 177 그랜드 워커힐 서울", phone: "", hours: "시즌 운영 · 홈페이지 확인", price: "", note: "소셜에서 아이 동반 글램핑으로 화제인 곳. 숲속에서 낮부터 저녁까지 놀기 좋아요.", source: "https://www.instagram.com/p/DM68ZhmJuzb/" },
+  { cat: "social", name: "대한목장 홀리랜드", channel: "인스타그램", area: "제주 서귀포", address: "제주 서귀포시 남원읍 하례로620번길 19", phone: "", hours: "", price: "", note: "인스타 감성 사진으로 유명한 제주 목장 카페. 아이와 산책하며 사진 찍기 좋아요.", source: "https://www.instagram.com/p/DQ1R8CkCdwy/" },
+  { cat: "social", name: "루원시티 퍼플주니어 키즈카페", channel: "인스타그램", area: "인천 서구", address: "인천 서구 루원시티", phone: "", hours: "", price: "", note: "보라색 테마 실내놀이터로 소셜 후기가 많은 키즈카페. 정확한 주소는 지도에서 확인하세요.", source: "https://www.instagram.com/reel/DXk8gXhk1XQ/" },
 ];
 let selectedPlaceCat = "all";
 function renderPlaces() {
@@ -242,6 +242,7 @@ function renderPlaces() {
   $("placeList").innerHTML = list.length ? list.map((p) => `
     <article class="place-card">
       <div class="place-head"><h3>${escapeHtml(p.name)}</h3><span class="place-cat">${catLabel[p.cat]} · ${escapeHtml(p.area)}</span></div>
+      ${p.channel ? `<p class="place-channel">🔥 ${escapeHtml(p.channel)}에서 인기</p>` : ""}
       <p class="place-addr">${escapeHtml(p.address)}</p>
       ${p.hours ? `<p class="place-meta">🕐 ${escapeHtml(p.hours)}</p>` : ""}
       ${p.price ? `<p class="place-meta">💰 ${escapeHtml(p.price)}</p>` : ""}
