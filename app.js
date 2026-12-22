@@ -666,6 +666,7 @@ function resetForm() {
   $("entryId").value = "";
   $("entryDate").value = new Date().toISOString().slice(0, 10);
   $("formTitle").textContent = "새 기록 남기기";
+  $("entryForm").hidden = true;
   $("saveButton").textContent = "기록 저장";
   $("cancelEdit").hidden = true;
   $("photoPreviewWrap").hidden = true;
@@ -684,6 +685,7 @@ function startEdit(id) {
   $("entryMood").value = entry.mood;
   $("entryBody").value = entry.body || "";
   editingPhotoPath = entry.photo_path;
+  $("entryForm").hidden = false;
   $("formTitle").textContent = "기록 수정하기";
   $("saveButton").textContent = "수정 저장";
   $("cancelEdit").hidden = false;
@@ -885,4 +887,10 @@ document.addEventListener("click", (e) => {
     setTimeout(tryNext, 900);
   };
   tryNext();
+});
+
+$("writeButton").addEventListener("click", () => {
+  const form = $("entryForm");
+  form.hidden = !form.hidden;
+  if (!form.hidden) { form.scrollIntoView({ behavior: "smooth" }); $("entryTitle").focus(); }
 });

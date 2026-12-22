@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=1797909994">
+  <link rel="stylesheet" href="styles.css?v=1797963845">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
 </head>
@@ -94,8 +94,8 @@
 
       <!-- 성장일기 -->
       <div id="tab-diary" class="tab-panel" hidden>
-        <div class="page-head"><h1>성장일기</h1></div>
-        <form id="entryForm" class="panel entry-form">
+        <div class="page-head row"><h1>성장일기</h1><button class="primary write-btn" id="writeButton" type="button">기록하기</button></div>
+        <form id="entryForm" class="panel entry-form" hidden>
           <h2 id="formTitle">새 기록 남기기</h2>
           <input id="entryId" type="hidden">
           <div class="grid two">
@@ -225,6 +225,6 @@
 </nav>
     </section>
   </main>
-  <script src="app.js?v=1797909994"></script>
+  <script src="app.js?v=1797963845"></script>
 </body>
 </html>
