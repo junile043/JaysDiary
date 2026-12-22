@@ -339,7 +339,7 @@ function renderHospitals() {
       ${p.hours ? `<p class="place-meta">🕐 ${escapeHtml(p.hours)}</p>` : ""}
       ${p.note ? `<p class="place-note">${escapeHtml(p.note)}</p>` : ""}
       <div class="place-actions">
-        <a class="place-btn" href="https://www.ddocdoc.com/" target="_blank" rel="noopener">똑닥에서 예약</a>
+        <button type="button" class="place-btn" data-ddocdoc>똑닥에서 예약</button>
         ${p.phone ? `<a class="place-btn secondary-link" href="tel:${p.phone.replace(/-/g, "")}">전화 ${escapeHtml(p.phone)}</a>` : ""}
         <a class="place-btn secondary-link" href="https://map.naver.com/p/search/${encodeURIComponent(p.name + " " + p.address)}" target="_blank" rel="noopener">지도 보기</a>
       </div>
@@ -873,3 +873,14 @@ $("entryForm").addEventListener("submit", async (event) => {
 });
 
 init();
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-ddocdoc]")) return;
+  const start = Date.now();
+  window.location.href = "ddocdoc://";
+  setTimeout(() => {
+    if (!document.hidden && Date.now() - start < 2500) {
+      window.location.href = "https://www.ddocdoc.com/";
+    }
+  }, 1200);
+});
