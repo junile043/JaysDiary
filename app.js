@@ -179,12 +179,10 @@ function renderInfo() {
 
 /* ---------- 동네정보: 세종 키즈카페·유아수영장·유아용품점 ---------- */
 const PLACE_CATEGORIES = [
-  { key: "all", label: "전체" },
-  { key: "kidscafe", label: "키즈카페" },
+  { key: "kids", label: "키즈카페" },
   { key: "pool", label: "유아수영장" },
-  { key: "shop", label: "유아용품점" },
-  { key: "sejong", label: "세종·대전 나들이" },
-  { key: "nation", label: "전국 나들이" },
+  { key: "shop", label: "육아용품점" },
+  { key: "trip", label: "나들이" },
   { key: "social", label: "소셜 핫플" },
 ];
 const PLACES = [
@@ -203,71 +201,92 @@ const PLACES = [
   { cat: "shop", name: "아가방 나성점", area: "나성동", address: "세종 나성로 96 더센트럴 3층 331호", phone: "", hours: "", price: "", note: "유아 의류 매장. 여민전 가맹점." },
   { cat: "shop", name: "압소바해피랜드 홈플러스세종점", area: "어진동", address: "세종 절재로 154 홈플러스세종점 2층", phone: "", hours: "", price: "", note: "유아 의류. 홈플러스 세종점 임시휴업 중이라 방문 전 영업 여부를 꼭 확인하세요." },
   { cat: "shop", name: "토이박사 세종점", area: "장군면", address: "세종 장군면 월현윗길 178", phone: "", hours: "", price: "", note: "창고형 장난감 할인매장. 규모가 크고 할인 품목이 많아요." },
-  { cat: "sejong", name: "국립어린이박물관", area: "세종동", address: "세종 어울누리로 130 국립박물관단지", phone: "", hours: "화~일 09:30~17:30 · 월요일 휴관 · 회차제", price: "상설전시 무료 · 기획전시 2,000원", note: "아이를 위해 지은 국립 박물관. 사전 예약 필수, 관람일 30일 전부터 예약해요." },
-  { cat: "sejong", name: "국립세종수목원", area: "세종동", address: "세종 수목원로 136", phone: "", hours: "3~10월 09:00~18:00 · 11~2월 09:00~17:00 · 월요일 휴관", price: "성인 5,000원 · 청소년 4,000원 · 어린이 3,000원", note: "사계절전시온실이 있어 겨울에도 초록을 볼 수 있어요. 유모차 대여 가능." },
-  { cat: "sejong", name: "세종호수공원", area: "세종동", address: "세종 다솜로 216", phone: "", hours: "05:00~23:00 · 연중무휴", price: "무료", note: "테마섬 5개와 물놀이섬, 모래해변이 있는 인공호수 공원. 유모차 산책하기 좋아요." },
-  { cat: "sejong", name: "금강보행교(이응다리)", area: "세종동", address: "세종 세종동 금강보행교", phone: "", hours: "06:00~23:00 · 연중무휴", price: "무료", note: "호수공원·수목원과 함께 묶기 좋은 산책 코스. 야경이 예뻐요." },
-  { cat: "sejong", name: "베어트리파크", area: "전동면", address: "세종 전동면 신송로 217", phone: "044-866-7766", hours: "3~11월 09:00~19:00(금~일 20:00) · 12~2월 10:00~19:00(금~일 20:00)", price: "성인 13,000원 · 청소년 11,000원 · 어린이 9,000원 · 36개월 미만 무료", note: "반달곰·불곰과 수목원이 함께 있는 곳. 곰 먹이주기 체험, 유모차 대여 3,000원." },
-  { cat: "sejong", name: "국립중앙과학관", area: "대전 유성구", address: "대전 유성구 대덕대로 481", phone: "042-601-7979", hours: "09:30~17:30 · 월요일 휴관", price: "상설전시 무료 · 일부 체험관 유료", note: "6세 이하를 위한 꿈아띠체험관과 야외 공룡 동산이 있어요." },
-  { cat: "sejong", name: "대전오월드", area: "대전 중구", address: "대전 중구 사정공원로 70", phone: "", hours: "", price: "시즌별 상이 · 홈페이지 확인", note: "동물원·놀이공원·플라워랜드가 함께 있는 테마파크. 사파리 체험은 오전이 좋아요." },
-  { cat: "sejong", name: "대전 엑스포 아쿠아리움", area: "대전 유성구", address: "대전 유성구 엑스포로 1 대전신세계 Art&Science", phone: "", hours: "", price: "", note: "실내 아쿠아리움이라 날씨 걱정 없이 가기 좋아요. 수유실 있음." },
-  { cat: "sejong", name: "한밭수목원", area: "대전 서구", address: "대전 서구 둔산대로 169", phone: "", hours: "", price: "무료", note: "넓고 걷기 좋은 도심 수목원. 엑스포 일대와 묶어 산책하기 좋아요." },
-  { cat: "nation", name: "에버랜드", area: "경기 용인", address: "경기 용인시 처인구 포곡읍 에버랜드로 199", phone: "", hours: "시즌별 상이 · 홈페이지 확인", price: "시즌별 상이", note: "동물원·사파리·놀이기구를 하루 종일. 유모차 대여와 수유실이 잘 갖춰져 있어요." },
-  { cat: "nation", name: "롯데월드 아쿠아리움", area: "서울 송파", address: "서울 송파구 올림픽로 300 롯데월드몰", phone: "", hours: "", price: "", note: "서울에서 가장 큰 아쿠아리움 중 하나. 롯데월드·전망대와 묶기 좋아요." },
-  { cat: "nation", name: "코엑스아쿠아리움", area: "서울 강남", address: "서울 강남구 영동대로 513 코엑스", phone: "", hours: "", price: "", note: "도심 실내 나들이. 별마당도서관과 함께 보기 좋아요." },
-  { cat: "nation", name: "국립중앙박물관 어린이박물관", area: "서울 용산", address: "서울 용산구 서빙고로 137", phone: "", hours: "회차제 · 사전 예약", price: "무료", note: "놀이로 배우는 어린이 전용 박물관. 예약이 빨리 차니 미리 잡으세요." },
-  { cat: "nation", name: "서울대공원 동물원", area: "경기 과천", address: "경기 과천시 대공원광장로 102", phone: "", hours: "", price: "", note: "넓은 동물원과 식물원. 코끼리열차·리프트로 이동해요." },
-  { cat: "nation", name: "아쿠아플라넷 제주", area: "제주 서귀포", address: "제주 서귀포시 성산읍 섭지코지로 95", phone: "", hours: "", price: "", note: "국내 최대급 아쿠아리움. 성산일출봉과 함께 묶는 코스예요." },
-  { cat: "nation", name: "SEA LIFE 부산아쿠아리움", area: "부산 해운대", address: "부산 해운대구 해운대해변로 266", phone: "", hours: "", price: "", note: "해운대 해변 바로 앞 아쿠아리움. 해변 산책과 함께 좋아요." },
-  { cat: "nation", name: "전주동물원", area: "전북 전주", address: "전북 전주시 덕진구 소리로 68", phone: "", hours: "", price: "", note: "벚꽃 시즌이 특히 예쁜 동물원. 한옥마을과 묶기 좋아요." },
-  { cat: "nation", name: "경주월드", area: "경북 경주", address: "경북 경주시 보문로 544", phone: "", hours: "시즌별 상이", price: "시즌별 상이", note: "보문단지 테마파크. 어린아이용 놀이기구 구역이 따로 있어요." },
-  { cat: "social", name: "한수농원", region: "세종", rank: 2, channel: "인스타그램·스레드", area: "세종 전동면", address: "세종 전동면 상석곡길 79-23", phone: "0507-1368-8287", hours: "10:00~22:00 · 네이버 예약", price: "시간제 · 36개월 미만 무료(소셜 후기 기준)", note: "인스타·스레드에서 화제인 세종 체험농원. 온수풀·모래놀이·텃밭 수확·바베큐까지 하루 코스예요.", source: "https://www.instagram.com/reel/DOYdKhsDzTH/" },
-  { cat: "social", name: "대전 키즈풀 풀마망", region: "대전", rank: 5, channel: "인스타그램", area: "대전 서구 도안동", address: "대전 서구 용소로43번길 61", phone: "0507-1370-4179", hours: "오전권/오후권 예약제", price: "평일 오전 160,000원~ · 오후 180,000원~", note: "인스타에서 자주 보이는 프라이빗 키즈풀. 36도 온수, 수건·가운·방수기저귀 구비.", source: "https://www.instagram.com/reel/DeOFzy6TGAp/" },
-  { cat: "social", name: "가평 아이와힐 키즈풀빌라", region: "경기", rank: 1, channel: "인스타그램", area: "경기 가평", address: "경기 가평군 청평면 경춘로 749-69", phone: "010-9263-7508", hours: "체크인 15:00 · 체크아웃 11:00", price: "시즌별 상이", note: "인스타 후기가 많은 키즈풀빌라. 객실 정글짐과 개별 온수풀, 야외수영장이 있어요.", source: "https://www.instagram.com/reel/DaFdk7-Pg7S/" },
-  { cat: "social", name: "워커힐 포레스트파크", region: "서울", rank: 3, channel: "인스타그램", area: "서울 광진", address: "서울 광진구 워커힐로 177 그랜드 워커힐 서울", phone: "", hours: "시즌 운영 · 홈페이지 확인", price: "", note: "소셜에서 아이 동반 글램핑으로 화제인 곳. 숲속에서 낮부터 저녁까지 놀기 좋아요.", source: "https://www.instagram.com/p/DM68ZhmJuzb/" },
-  { cat: "social", name: "대한목장 홀리랜드", region: "제주", rank: 6, channel: "인스타그램", area: "제주 서귀포", address: "제주 서귀포시 남원읍 하례로620번길 19", phone: "", hours: "", price: "", note: "인스타 감성 사진으로 유명한 제주 목장 카페. 아이와 산책하며 사진 찍기 좋아요.", source: "https://www.instagram.com/p/DQ1R8CkCdwy/" },
-  { cat: "social", name: "루원시티 퍼플주니어 키즈카페", region: "인천", rank: 8, channel: "인스타그램", area: "인천 서구", address: "인천 서구 루원시티", phone: "", hours: "", price: "", note: "보라색 테마 실내놀이터로 소셜 후기가 많은 키즈카페. 정확한 주소는 지도에서 확인하세요.", source: "https://www.instagram.com/reel/DXk8gXhk1XQ/" },
-  { cat: "social", name: "세종시교육청 평생교육원 이도마루", region: "세종", rank: 4, channel: "인스타그램", area: "세종 산울동", address: "세종 산울3로 124", phone: "044-908-0153", hours: "월~금 09:00~21:00 · 토 09:00~18:00 · 일요일 휴관 (어린이자료실 평일 ~19:00)", price: "무료", note: "월요일에도 여는 어린이도서관으로 인스타에서 화제예요. 그림책 읽고 잔디 중정에서 놀기 좋아요.", source: "https://www.instagram.com/reel/DhKr0mOypwH/" },
-  { cat: "social", name: "제주 아이바가든", region: "제주", rank: 7, channel: "인스타그램", area: "제주 애월", address: "제주 제주시 애월읍 고성남서길 10", phone: "", hours: "", price: "", note: "빛·거울·영상 전시 9개 테마관으로 인스타에서 화제인 실내 전시 공간이에요.", source: "https://www.instagram.com/reel/DO5TTEwEhpl/" },
-  { cat: "social", name: "어린왕자감귤밭", region: "제주", rank: 9, channel: "인스타그램", area: "제주 서귀포", address: "제주 서귀포시 대정읍 추사로36번길 45-1", phone: "", hours: "", price: "", note: "감귤밭 정원 카페로 소셜 사진이 많은 곳. 동물 먹이주기도 해요.", source: "https://www.instagram.com/reel/DKGZeeVzk0W/" },
-  { cat: "social", name: "하리보 해피월드 제주", region: "제주", rank: 10, channel: "인스타그램", area: "제주 제주시", address: "제주 제주시 아연로 444-1", phone: "", hours: "", price: "", note: "하리보 캐릭터 실내 전시로 아이 동반 후기가 많은 곳이에요.", source: "https://www.instagram.com/p/Df08r1rGswn/" },
+  { cat: "trip", name: "국립어린이박물관", region: "세종", rank: 1, tags: "실내 박물관 무료", area: "세종동", address: "세종 어울누리로 130 국립박물관단지", phone: "", hours: "화~일 09:30~17:30 · 월요일 휴관 · 회차제", price: "상설전시 무료 · 기획전시 2,000원", note: "아이를 위해 지은 국립 박물관. 사전 예약 필수, 관람일 30일 전부터 예약해요." },
+  { cat: "trip", name: "국립세종수목원", region: "세종", rank: 2, tags: "실내 실외 자연", area: "세종동", address: "세종 수목원로 136", phone: "", hours: "3~10월 09:00~18:00 · 11~2월 09:00~17:00 · 월요일 휴관", price: "성인 5,000원 · 청소년 4,000원 · 어린이 3,000원", note: "사계절전시온실이 있어 겨울에도 초록을 볼 수 있어요. 유모차 대여 가능." },
+  { cat: "trip", name: "세종호수공원", region: "세종", rank: 3, tags: "실외 공원 무료", area: "세종동", address: "세종 다솜로 216", phone: "", hours: "05:00~23:00 · 연중무휴", price: "무료", note: "테마섬 5개와 물놀이섬, 모래해변이 있는 인공호수 공원. 유모차 산책하기 좋아요." },
+  { cat: "trip", name: "금강보행교(이응다리)", region: "세종", rank: 9, tags: "실외 공원 무료", area: "세종동", address: "세종 세종동 금강보행교", phone: "", hours: "06:00~23:00 · 연중무휴", price: "무료", note: "호수공원·수목원과 함께 묶기 좋은 산책 코스. 야경이 예뻐요." },
+  { cat: "trip", name: "베어트리파크", region: "세종", rank: 4, tags: "실외 동물 자연", area: "전동면", address: "세종 전동면 신송로 217", phone: "044-866-7766", hours: "3~11월 09:00~19:00(금~일 20:00) · 12~2월 10:00~19:00(금~일 20:00)", price: "성인 13,000원 · 청소년 11,000원 · 어린이 9,000원 · 36개월 미만 무료", note: "반달곰·불곰과 수목원이 함께 있는 곳. 곰 먹이주기 체험, 유모차 대여 3,000원." },
+  { cat: "trip", name: "국립중앙과학관", region: "대전", rank: 5, tags: "실내 박물관 무료", area: "대전 유성구", address: "대전 유성구 대덕대로 481", phone: "042-601-7979", hours: "09:30~17:30 · 월요일 휴관", price: "상설전시 무료 · 일부 체험관 유료", note: "6세 이하를 위한 꿈아띠체험관과 야외 공룡 동산이 있어요." },
+  { cat: "trip", name: "대전오월드", region: "대전", rank: 6, tags: "실외 동물 놀이공원", area: "대전 중구", address: "대전 중구 사정공원로 70", phone: "", hours: "", price: "시즌별 상이 · 홈페이지 확인", note: "동물원·놀이공원·플라워랜드가 함께 있는 테마파크. 사파리 체험은 오전이 좋아요." },
+  { cat: "trip", name: "대전 엑스포 아쿠아리움", region: "대전", rank: 7, tags: "실내 동물 물놀이", area: "대전 유성구", address: "대전 유성구 엑스포로 1 대전신세계 Art&Science", phone: "", hours: "", price: "", note: "실내 아쿠아리움이라 날씨 걱정 없이 가기 좋아요. 수유실 있음." },
+  { cat: "trip", name: "한밭수목원", region: "대전", rank: 10, tags: "실외 자연 공원 무료", area: "대전 서구", address: "대전 서구 둔산대로 169", phone: "", hours: "", price: "무료", note: "넓고 걷기 좋은 도심 수목원. 엑스포 일대와 묶어 산책하기 좋아요." },
+  { cat: "trip", name: "에버랜드", region: "경기", rank: 1, tags: "실외 동물 놀이공원", area: "경기 용인", address: "경기 용인시 처인구 포곡읍 에버랜드로 199", phone: "", hours: "시즌별 상이 · 홈페이지 확인", price: "시즌별 상이", note: "동물원·사파리·놀이기구를 하루 종일. 유모차 대여와 수유실이 잘 갖춰져 있어요." },
+  { cat: "trip", name: "롯데월드 아쿠아리움", region: "서울", rank: 2, tags: "실내 동물", area: "서울 송파", address: "서울 송파구 올림픽로 300 롯데월드몰", phone: "", hours: "", price: "", note: "서울에서 가장 큰 아쿠아리움 중 하나. 롯데월드·전망대와 묶기 좋아요." },
+  { cat: "trip", name: "코엑스아쿠아리움", region: "서울", rank: 3, tags: "실내 동물", area: "서울 강남", address: "서울 강남구 영동대로 513 코엑스", phone: "", hours: "", price: "", note: "도심 실내 나들이. 별마당도서관과 함께 보기 좋아요." },
+  { cat: "trip", name: "국립중앙박물관 어린이박물관", region: "서울", rank: 4, tags: "실내 박물관 무료", area: "서울 용산", address: "서울 용산구 서빙고로 137", phone: "", hours: "회차제 · 사전 예약", price: "무료", note: "놀이로 배우는 어린이 전용 박물관. 예약이 빨리 차니 미리 잡으세요." },
+  { cat: "trip", name: "서울대공원 동물원", region: "경기", rank: 5, tags: "실외 동물 자연", area: "경기 과천", address: "경기 과천시 대공원광장로 102", phone: "", hours: "", price: "", note: "넓은 동물원과 식물원. 코끼리열차·리프트로 이동해요." },
+  { cat: "trip", name: "아쿠아플라넷 제주", region: "제주", rank: 6, tags: "실내 동물", area: "제주 서귀포", address: "제주 서귀포시 성산읍 섭지코지로 95", phone: "", hours: "", price: "", note: "국내 최대급 아쿠아리움. 성산일출봉과 함께 묶는 코스예요." },
+  { cat: "trip", name: "SEA LIFE 부산아쿠아리움", region: "부산", rank: 7, tags: "실내 동물", area: "부산 해운대", address: "부산 해운대구 해운대해변로 266", phone: "", hours: "", price: "", note: "해운대 해변 바로 앞 아쿠아리움. 해변 산책과 함께 좋아요." },
+  { cat: "trip", name: "전주동물원", region: "전북", rank: 8, tags: "실외 동물", area: "전북 전주", address: "전북 전주시 덕진구 소리로 68", phone: "", hours: "", price: "", note: "벚꽃 시즌이 특히 예쁜 동물원. 한옥마을과 묶기 좋아요." },
+  { cat: "trip", name: "경주월드", region: "경북", rank: 11, tags: "실외 놀이공원", area: "경북 경주", address: "경북 경주시 보문로 544", phone: "", hours: "시즌별 상이", price: "시즌별 상이", note: "보문단지 테마파크. 어린아이용 놀이기구 구역이 따로 있어요." },
+  { cat: "social", name: "한수농원", region: "세종", rank: 2, tags: "실외 물놀이 자연", channel: "인스타그램·스레드", area: "세종 전동면", address: "세종 전동면 상석곡길 79-23", phone: "0507-1368-8287", hours: "10:00~22:00 · 네이버 예약", price: "시간제 · 36개월 미만 무료(소셜 후기 기준)", note: "인스타·스레드에서 화제인 세종 체험농원. 온수풀·모래놀이·텃밭 수확·바베큐까지 하루 코스예요.", source: "https://www.instagram.com/reel/DOYdKhsDzTH/" },
+  { cat: "social", name: "대전 키즈풀 풀마망", region: "대전", rank: 5, tags: "실내 물놀이", channel: "인스타그램", area: "대전 서구 도안동", address: "대전 서구 용소로43번길 61", phone: "0507-1370-4179", hours: "오전권/오후권 예약제", price: "평일 오전 160,000원~ · 오후 180,000원~", note: "인스타에서 자주 보이는 프라이빗 키즈풀. 36도 온수, 수건·가운·방수기저귀 구비.", source: "https://www.instagram.com/reel/DeOFzy6TGAp/" },
+  { cat: "social", name: "가평 아이와힐 키즈풀빌라", region: "경기", rank: 1, tags: "실내 물놀이 숙소", channel: "인스타그램", area: "경기 가평", address: "경기 가평군 청평면 경춘로 749-69", phone: "010-9263-7508", hours: "체크인 15:00 · 체크아웃 11:00", price: "시즌별 상이", note: "인스타 후기가 많은 키즈풀빌라. 객실 정글짐과 개별 온수풀, 야외수영장이 있어요.", source: "https://www.instagram.com/reel/DaFdk7-Pg7S/" },
+  { cat: "social", name: "워커힐 포레스트파크", region: "서울", rank: 3, tags: "실외 자연", channel: "인스타그램", area: "서울 광진", address: "서울 광진구 워커힐로 177 그랜드 워커힐 서울", phone: "", hours: "시즌 운영 · 홈페이지 확인", price: "", note: "소셜에서 아이 동반 글램핑으로 화제인 곳. 숲속에서 낮부터 저녁까지 놀기 좋아요.", source: "https://www.instagram.com/p/DM68ZhmJuzb/" },
+  { cat: "social", name: "대한목장 홀리랜드", region: "제주", rank: 6, tags: "실외 자연 카페", channel: "인스타그램", area: "제주 서귀포", address: "제주 서귀포시 남원읍 하례로620번길 19", phone: "", hours: "", price: "", note: "인스타 감성 사진으로 유명한 제주 목장 카페. 아이와 산책하며 사진 찍기 좋아요.", source: "https://www.instagram.com/p/DQ1R8CkCdwy/" },
+  { cat: "social", name: "루원시티 퍼플주니어 키즈카페", region: "인천", rank: 8, tags: "실내 놀이", channel: "인스타그램", area: "인천 서구", address: "인천 서구 루원시티", phone: "", hours: "", price: "", note: "보라색 테마 실내놀이터로 소셜 후기가 많은 키즈카페. 정확한 주소는 지도에서 확인하세요.", source: "https://www.instagram.com/reel/DXk8gXhk1XQ/" },
+  { cat: "social", name: "세종시교육청 평생교육원 이도마루", region: "세종", rank: 4, tags: "실내 도서관 무료", channel: "인스타그램", area: "세종 산울동", address: "세종 산울3로 124", phone: "044-908-0153", hours: "월~금 09:00~21:00 · 토 09:00~18:00 · 일요일 휴관 (어린이자료실 평일 ~19:00)", price: "무료", note: "월요일에도 여는 어린이도서관으로 인스타에서 화제예요. 그림책 읽고 잔디 중정에서 놀기 좋아요.", source: "https://www.instagram.com/reel/DhKr0mOypwH/" },
+  { cat: "social", name: "제주 아이바가든", region: "제주", rank: 7, tags: "실내 전시", channel: "인스타그램", area: "제주 애월", address: "제주 제주시 애월읍 고성남서길 10", phone: "", hours: "", price: "", note: "빛·거울·영상 전시 9개 테마관으로 인스타에서 화제인 실내 전시 공간이에요.", source: "https://www.instagram.com/reel/DO5TTEwEhpl/" },
+  { cat: "social", name: "어린왕자감귤밭", region: "제주", rank: 9, tags: "실외 자연 카페 동물", channel: "인스타그램", area: "제주 서귀포", address: "제주 서귀포시 대정읍 추사로36번길 45-1", phone: "", hours: "", price: "", note: "감귤밭 정원 카페로 소셜 사진이 많은 곳. 동물 먹이주기도 해요.", source: "https://www.instagram.com/reel/DKGZeeVzk0W/" },
+  { cat: "social", name: "하리보 해피월드 제주", region: "제주", rank: 10, tags: "실내 전시", channel: "인스타그램", area: "제주 제주시", address: "제주 제주시 아연로 444-1", phone: "", hours: "", price: "", note: "하리보 캐릭터 실내 전시로 아이 동반 후기가 많은 곳이에요.", source: "https://www.instagram.com/p/Df08r1rGswn/" },
+  { cat: "trip", name: "롯데월드 어드벤처", region: "서울", rank: 12, tags: "실내 놀이공원", area: "서울 송파", address: "서울 송파구 올림픽로 240", phone: "", hours: "", price: "", note: "실내 놀이공원이라 날씨 걱정 없이 가기 좋아요. 베이비 서비스 시설이 잘 갖춰져 있어요." },
+  { cat: "trip", name: "서울어린이대공원", region: "서울", rank: 13, tags: "실외 동물 공원 무료", area: "서울 광진", address: "서울 광진구 능동로 216", phone: "", hours: "", price: "무료", note: "동물원·식물원·놀이터가 한곳에 있는 무료 공원. 유모차 산책 코스로 좋아요." },
+  { cat: "trip", name: "국립과천과학관", region: "경기", rank: 14, tags: "실내 박물관", area: "경기 과천", address: "경기 과천시 상하벌로 110", phone: "", hours: "화~일 09:30~17:30 · 월요일 휴관", price: "", note: "유아 체험관이 따로 있어 어린아이도 놀며 배울 수 있어요." },
+  { cat: "trip", name: "인천어린이과학관", region: "인천", rank: 15, tags: "실내 박물관", area: "인천 계양", address: "인천 계양구 방축로 21", phone: "", hours: "회차제 · 사전 예약", price: "", note: "어린이 전용 과학관. 예약제로 붐비지 않아요." },
+  { cat: "trip", name: "부산 국립해양박물관", region: "부산", rank: 16, tags: "실내 박물관 무료 동물", area: "부산 영도", address: "부산 영도구 해양로301번길 45", phone: "", hours: "화~일 09:00~18:00 · 월요일 휴관", price: "무료", note: "무료 해양 박물관. 수족관 터널이 아이들에게 인기예요." },
+  { cat: "trip", name: "대구 이월드", region: "대구", rank: 17, tags: "실외 놀이공원 동물", area: "대구 달서", address: "대구 달서구 두류공원로 200", phone: "", hours: "", price: "", note: "놀이공원과 동물원이 함께 있어요. 83타워 전망도 볼 수 있어요." },
+  { cat: "trip", name: "광주 국립아시아문화전당 어린이문화원", region: "광주", rank: 18, tags: "실내 박물관", area: "광주 동구", address: "광주 동구 문화전당로 38", phone: "", hours: "", price: "", note: "어린이 전용 문화 공간. 실내에서 놀며 체험하기 좋아요." },
+  { cat: "trip", name: "청주동물원", region: "충북", rank: 19, tags: "실외 동물", area: "충북 청주", address: "충북 청주시 상당구 명암로 224", phone: "", hours: "", price: "", note: "세종에서 가까운 동물원. 규모가 아담해 어린아이와 돌기 좋아요." },
+  { cat: "trip", name: "공주 국립공주박물관", region: "충남", rank: 20, tags: "실내 박물관 무료", area: "충남 공주", address: "충남 공주시 관광단지길 34", phone: "", hours: "화~일 09:00~18:00 · 월요일 휴관", price: "무료", note: "무령왕릉 유물을 보는 박물관. 세종에서 당일치기로 좋아요." },
+  { cat: "trip", name: "속초 국립산악박물관", region: "강원", rank: 21, tags: "실내 박물관 무료", area: "강원 속초", address: "강원 속초시 미시령로 3054", phone: "", hours: "화~일 09:00~18:00 · 월요일 휴관", price: "무료", note: "실내 암벽 체험이 있는 무료 박물관. 속초 여행과 묶기 좋아요." },
+  { cat: "trip", name: "제주 아르떼뮤지엄", region: "제주", rank: 22, tags: "실내 전시", area: "제주 애월", address: "제주 제주시 애월읍 어림비로 478", phone: "", hours: "", price: "", note: "빛과 소리의 몰입형 전시. 아이가 신기해하는 실내 명소예요." },
+  { cat: "trip", name: "여수 아쿠아플라넷", region: "전남", rank: 23, tags: "실내 동물", area: "전남 여수", address: "전남 여수시 오동도로 61-11", phone: "", hours: "", price: "", note: "벨루가를 볼 수 있는 아쿠아리움. 여수 밤바다와 함께 묶어요." },
 ];
-let selectedPlaceCat = "all";
-let socialMode = "rank";
-let socialRegion = "전국";
+let selectedPlaceCat = "kids";
+let placeMode = "rank";
+let placeRegion = "전국";
+let placeKeyword = "";
+const PLACE_KEYWORDS = ["실내", "실외", "무료", "동물", "물놀이", "박물관", "공원", "자연", "놀이공원"];
 function renderPlaces() {
   const query = ($("placeSearch").value || "").trim();
   $("placeChips").innerHTML = PLACE_CATEGORIES.map((c) =>
     `<button type="button" role="tab" class="info-chip ${c.key === selectedPlaceCat ? "active" : ""}" data-place-cat="${c.key}">${c.label}</button>`).join("");
   $("placeChips").querySelectorAll("[data-place-cat]").forEach((btn) =>
-    btn.addEventListener("click", () => { selectedPlaceCat = btn.dataset.placeCat; renderPlaces(); }));
+    btn.addEventListener("click", () => { selectedPlaceCat = btn.dataset.placeCat; placeMode = "rank"; placeRegion = "전국"; placeKeyword = ""; renderPlaces(); }));
   const catLabel = Object.fromEntries(PLACE_CATEGORIES.map((c) => [c.key, c.label]));
-  let list = PLACES.filter((p) =>
-    (selectedPlaceCat === "all" || p.cat === selectedPlaceCat) &&
-    (!query || `${p.name} ${p.area} ${p.address} ${catLabel[p.cat]} ${p.region || ""}`.includes(query)));
-  if (selectedPlaceCat === "social") {
-    const regions = ["전국", ...new Set(PLACES.filter((p) => p.cat === "social").map((p) => p.region))];
+  let list = PLACES.filter((p) => p.cat === selectedPlaceCat &&
+    (!query || `${p.name} ${p.area} ${p.address} ${p.region || ""} ${p.tags || ""}`.includes(query)));
+  if (selectedPlaceCat === "trip" || selectedPlaceCat === "social") {
+    const regions = ["전국", ...new Set(PLACES.filter((p) => p.cat === selectedPlaceCat).map((p) => p.region).filter(Boolean))];
     $("placeSub").innerHTML = `
       <div class="social-sub">
-        <button type="button" class="info-chip ${socialMode === "rank" ? "active" : ""}" data-social-mode="rank">🏆 인기순위</button>
-        <button type="button" class="info-chip ${socialMode === "region" ? "active" : ""}" data-social-mode="region">📍 지역별</button>
+        <button type="button" class="info-chip ${placeMode === "rank" ? "active" : ""}" data-place-mode="rank">🏆 인기순위 TOP 100</button>
+        <button type="button" class="info-chip ${placeMode === "region" ? "active" : ""}" data-place-mode="region">📍 지역별 조회</button>
+        <button type="button" class="info-chip ${placeMode === "keyword" ? "active" : ""}" data-place-mode="keyword">🔎 키워드 검색</button>
       </div>
-      ${socialMode === "region" ? `<div class="social-sub">${regions.map((r) =>
-        `<button type="button" class="info-chip ${r === socialRegion ? "active" : ""}" data-social-region="${r}">${r}</button>`).join("")}</div>` : ""}
-      <p class="muted small">전국 소셜 게시물의 반응과 후기 빈도를 기준으로 정리한 순위예요.</p>`;
-    $("placeSub").querySelectorAll("[data-social-mode]").forEach((btn) =>
-      btn.addEventListener("click", () => { socialMode = btn.dataset.socialMode; renderPlaces(); }));
-    $("placeSub").querySelectorAll("[data-social-region]").forEach((btn) =>
-      btn.addEventListener("click", () => { socialRegion = btn.dataset.socialRegion; renderPlaces(); }));
-    if (socialMode === "region" && socialRegion !== "전국") list = list.filter((p) => p.region === socialRegion);
+      ${placeMode === "region" ? `<div class="social-sub">${regions.map((r) =>
+        `<button type="button" class="info-chip ${r === placeRegion ? "active" : ""}" data-place-region="${r}">${r}</button>`).join("")}</div>` : ""}
+      ${placeMode === "keyword" ? `<div class="social-sub">${PLACE_KEYWORDS.map((k) =>
+        `<button type="button" class="info-chip ${k === placeKeyword ? "active" : ""}" data-place-keyword="${k}">${k}</button>`).join("")}</div>
+        <p class="muted small">키워드를 고르거나 위 검색창에 직접 입력하세요.</p>` : ""}
+      <p class="muted small">전국 단위로, 재이(20개월)와 함께 갈 수 있는 곳만 골랐어요.${selectedPlaceCat === "social" ? " 순위는 소셜 반응·후기 빈도 기준이에요." : ""} 현재 ${PLACES.filter((p) => p.cat === selectedPlaceCat).length}곳 등록, 계속 늘려갈게요.</p>`;
+    $("placeSub").querySelectorAll("[data-place-mode]").forEach((btn) =>
+      btn.addEventListener("click", () => { placeMode = btn.dataset.placeMode; renderPlaces(); }));
+    $("placeSub").querySelectorAll("[data-place-region]").forEach((btn) =>
+      btn.addEventListener("click", () => { placeRegion = btn.dataset.placeRegion; renderPlaces(); }));
+    $("placeSub").querySelectorAll("[data-place-keyword]").forEach((btn) =>
+      btn.addEventListener("click", () => { placeKeyword = placeKeyword === btn.dataset.placeKeyword ? "" : btn.dataset.placeKeyword; renderPlaces(); }));
+    if (placeMode === "region" && placeRegion !== "전국") list = list.filter((p) => p.region === placeRegion);
+    if (placeMode === "keyword" && placeKeyword) list = list.filter((p) => (p.tags || "").includes(placeKeyword));
     list = [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
   } else {
     $("placeSub").innerHTML = "";
   }
   $("placeList").innerHTML = list.length ? list.map((p) => `
     <article class="place-card">
-      <div class="place-head"><h3>${p.rank && selectedPlaceCat === "social" ? `<span class="place-rank">${p.rank}위</span> ` : ""}${escapeHtml(p.name)}</h3><span class="place-cat">${catLabel[p.cat]} · ${escapeHtml(p.area)}</span></div>
+      <div class="place-head"><h3>${p.rank && (selectedPlaceCat === "trip" || selectedPlaceCat === "social") ? `<span class="place-rank">${p.rank}위</span> ` : ""}${escapeHtml(p.name)}</h3><span class="place-cat">${catLabel[p.cat]} · ${escapeHtml(p.area)}</span></div>
       ${p.channel ? `<p class="place-channel">🔥 ${escapeHtml(p.channel)}에서 인기${p.region ? ` · ${escapeHtml(p.region)}` : ""}</p>` : ""}
+      ${p.tags ? `<p class="place-tags">${p.tags.split(" ").map((t) => `<span class="place-tag">${escapeHtml(t)}</span>`).join("")}<span class="place-tag baby">재이랑 OK</span></p>` : ""}
       <p class="place-addr">${escapeHtml(p.address)}</p>
       ${p.hours ? `<p class="place-meta">🕐 ${escapeHtml(p.hours)}</p>` : ""}
       ${p.price ? `<p class="place-meta">💰 ${escapeHtml(p.price)}</p>` : ""}

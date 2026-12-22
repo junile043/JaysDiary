@@ -239,3 +239,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 
 .social-sub{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .place-rank{color:var(--orange-soft)}
+
+.place-tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.place-tag{font-size:.8rem;padding:3px 9px;border-radius:999px;background:var(--surface-2,#1e2b24);color:var(--muted)}
+.place-tag.baby{color:var(--mint);font-weight:700}
