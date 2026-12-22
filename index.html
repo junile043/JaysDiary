@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=1797908715">
+  <link rel="stylesheet" href="styles.css?v=1797909182">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
 </head>
@@ -174,6 +174,14 @@
       </div>
 
 
+      <!-- 병원예약 -->
+      <div id="tab-hospital" class="tab-panel" hidden>
+        <div class="page-head"><h1>병원예약</h1></div>
+        <p class="page-desc">자주 가는 병원을 먼저 보여드려요. <b>똑닥에서 예약</b>을 누르면 똑닥으로 이동해 예약·접수와 실시간 대기순서를 확인할 수 있어요.</p>
+        <div id="hospitalList"></div>
+        <p class="muted small">진료시간·휴진은 바뀔 수 있으니 방문 전에 전화나 똑닥에서 확인하세요. 응급 상황이면 119에 먼저 연락하세요.</p>
+      </div>
+
       <!-- 동네정보 -->
       <div id="tab-places" class="tab-panel" hidden>
         <div class="page-head"><h1>재이랑 나들이</h1></div>
@@ -206,6 +214,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18.5h5M10.5 21h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.6.5-1 1.1-1.1 2.2h-5c-.1-1.1-.5-1.7-1.1-2.2A6 6 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           <span>육아정보</span>
         </button>
+        <button type="button" role="tab" data-tab="hospital" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>병원예약</span>
+        </button>
         <button type="button" role="tab" data-tab="places" class="tab">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.6" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
           <span>재이랑 나들이</span>
@@ -213,6 +225,6 @@
       </nav>
     </section>
   </main>
-  <script src="app.js?v=1797908715"></script>
+  <script src="app.js?v=1797909182"></script>
 </body>
 </html>

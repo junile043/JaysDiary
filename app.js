@@ -81,7 +81,7 @@ const SETUP_NOTICE = "아직 새 공유 테이블이 준비되지 않았어요. 
 /* ---------- 탭 ---------- */
 function switchTab(name) {
   document.querySelectorAll(".tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === name));
-  ["home", "diary", "growth", "checkup", "info", "places"].forEach((tab) => { $(`tab-${tab}`).hidden = tab !== name; });
+  ["home", "diary", "growth", "checkup", "info", "hospital", "places"].forEach((tab) => { $(`tab-${tab}`).hidden = tab !== name; });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 document.querySelectorAll(".tab").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
@@ -184,7 +184,6 @@ const PLACE_CATEGORIES = [
   { key: "shop", label: "육아용품점" },
   { key: "trip", label: "나들이" },
   { key: "social", label: "소셜 핫플" },
-  { key: "hospital", label: "병원예약" },
 ];
 const PLACES = [
   { cat: "kids", name: "우리끼리 키즈카페 블럭마을 대평점", area: "대평동", address: "세종 대평로 71 4층", phone: "1899-3635", hours: "무인 대관 · 예약제", price: "", note: "집에서 가장 가까운 무인 대관 키즈카페. 예약한 시간에만 우리 가족이 이용해요." },
@@ -262,12 +261,13 @@ const PLACES = [
   {"cat": "social", "name": "경주 동궁원", "region": "경북", "rank": 28, "tags": "실내 실외 자연 동물", "channel": "소셜", "area": "경북 경주", "address": "경북 경주시 보문로 74-14", "phone": "", "hours": "", "price": "", "note": "식물원과 버드파크가 함께 있는 곳이에요."},
   {"cat": "social", "name": "울산 장생포 고래박물관", "region": "울산", "rank": 29, "tags": "실내 박물관 동물", "channel": "소셜", "area": "울산 남구", "address": "울산 남구 장생포고래로 244", "phone": "", "hours": "", "price": "", "note": "고래 전시와 모노레일이 있는 박물관이에요."},
   {"cat": "social", "name": "제주 뽀로로앤타요 테마파크", "region": "제주", "rank": 30, "tags": "실내 놀이 캐릭터", "channel": "소셜", "area": "제주 서귀포", "address": "제주 서귀포시 안덕면 병악로 269", "phone": "", "hours": "", "price": "", "note": "뽀로로·타요 캐릭터 테마파크. 비 오는 날 제주 실내 코스로 인기예요."},
-  {"cat": "hospital", "name": "중앙소아청소년과의원", "area": "대평동", "address": "세종 한누리대로 2257 판타지타워 404·405호", "phone": "044-715-7475", "hours": "", "price": "", "note": "집에서 가장 가까운 소아청소년과예요.", "source": "https://www.ddocdoc.com/"},
+  {"cat": "hospital", "name": "세종중앙소아청소년의원", "fav": 3, "area": "대평동", "address": "세종 한누리대로 2257 판타지타워 404·405호", "phone": "044-715-7475", "hours": "", "price": "", "note": "집에서 가장 가까운 소아청소년과예요.", "source": "https://www.ddocdoc.com/"},
   {"cat": "hospital", "name": "고운소아청소년과의원", "area": "보람동", "address": "세종 남세종로 454 강남제일타워 405호", "phone": "044-868-9545", "hours": "", "price": "", "note": "평일 09:00~18:00, 토요일 진료해요.", "source": "https://www.ddocdoc.com/"},
-  {"cat": "hospital", "name": "세종성모소아청소년과의원", "area": "보람동", "address": "세종 한누리대로 2129 스타힐타워Ⅱ", "phone": "044-865-4003", "hours": "", "price": "", "note": "전문의 3명, 평일 저녁 19시까지 진료해요.", "source": "https://www.ddocdoc.com/"},
-  {"cat": "hospital", "name": "웰키즈소아청소년과의원", "area": "보람동", "address": "세종 보듬3로 95 해피라움3", "phone": "", "hours": "", "price": "", "note": "주말에도 진료하는 곳으로 알려져 있어요. 방문 전 확인하세요.", "source": "https://www.ddocdoc.com/"},
+  {"cat": "hospital", "name": "세종성모소아청소년병원", "fav": 1, "area": "보람동", "address": "세종 한누리대로 2129 스타힐타워Ⅱ", "phone": "044-865-4003", "hours": "", "price": "", "note": "전문의 3명, 평일 저녁 19시까지 진료해요.", "source": "https://www.ddocdoc.com/"},
+  {"cat": "hospital", "name": "웰키즈소아청소년의원", "fav": 4, "area": "보람동", "address": "세종 보듬3로 95 해피라움3", "phone": "", "hours": "", "price": "", "note": "주말에도 진료하는 곳으로 알려져 있어요. 방문 전 확인하세요.", "source": "https://www.ddocdoc.com/"},
   {"cat": "hospital", "name": "나무어린이병원", "area": "보람동", "address": "세종 보듬3로 101", "phone": "", "hours": "", "price": "", "note": "어린이 전문 병원이에요.", "source": "https://www.ddocdoc.com/"},
   {"cat": "hospital", "name": "이삭소아청소년과의원", "area": "소담동", "address": "세종 한누리대로 169 301·307호", "phone": "", "hours": "", "price": "", "note": "", "source": "https://www.ddocdoc.com/"},
+  {"cat": "hospital", "name": "맘애든치과의원", "fav": 2, "area": "종촌동", "address": "세종 도움3로 105-8 신목빌딩 501·502호", "phone": "044-862-2874", "hours": "평일 09:00~18:00 · 토 08:30~13:00 · 일요일 휴진", "price": "", "note": "소아치과 진료가 있는 치과의원이에요.", "source": "https://www.ddocdoc.com/"},
 ];
 let selectedPlaceCat = "kids";
 let placeMode = "rank";
@@ -328,6 +328,25 @@ function renderPlaces() {
 }
 $("placeSearch").addEventListener("input", renderPlaces);
 renderPlaces();
+
+function renderHospitals() {
+  const list = PLACES.filter((p) => p.cat === "hospital")
+    .sort((a, b) => (a.fav || 99) - (b.fav || 99));
+  $("hospitalList").innerHTML = list.map((p) => `
+    <article class="place-card">
+      <div class="place-head"><h3>${p.fav ? "⭐ " : ""}${escapeHtml(p.name)}</h3><span class="place-cat">${p.fav ? "자주 가는 병원" : "인근 병원"} · ${escapeHtml(p.area)}</span></div>
+      <p class="place-addr">${escapeHtml(p.address)}</p>
+      ${p.hours ? `<p class="place-meta">🕐 ${escapeHtml(p.hours)}</p>` : ""}
+      ${p.note ? `<p class="place-note">${escapeHtml(p.note)}</p>` : ""}
+      <div class="place-actions">
+        <a class="place-btn" href="https://www.ddocdoc.com/" target="_blank" rel="noopener">똑닥에서 예약</a>
+        ${p.phone ? `<a class="place-btn secondary-link" href="tel:${p.phone.replace(/-/g, "")}">전화 ${escapeHtml(p.phone)}</a>` : ""}
+        <a class="place-btn secondary-link" href="https://map.naver.com/p/search/${encodeURIComponent(p.name + " " + p.address)}" target="_blank" rel="noopener">지도 보기</a>
+      </div>
+    </article>`).join("");
+}
+renderHospitals();
+
 
 const MILESTONES = [
   { group: "0~3개월", items: ["사회적 미소 짓기", "엎드려 머리 들기", "옹알이 시작", "눈으로 물건 따라보기"] },
