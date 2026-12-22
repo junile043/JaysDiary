@@ -256,3 +256,17 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .tabbar .tab span{font-size:.72rem}
 
 button.place-btn{border:0;cursor:pointer;font:inherit}
+
+/* 한 줄 정렬: 메뉴·칩·버튼·카드 제목은 줄바꿈 없이 크기 조정 */
+.tabbar .tab span{white-space:nowrap;font-size:clamp(.62rem,2.6vw,.78rem)}
+.info-chip,.sub-chip{white-space:nowrap;font-size:clamp(.72rem,3vw,.9rem)}
+.place-chips,.info-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.place-chips::-webkit-scrollbar,.info-chips::-webkit-scrollbar{display:none}
+.place-head{flex-wrap:nowrap}
+.place-head h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.95rem,4vw,1.15rem)}
+.place-cat{white-space:nowrap;font-size:clamp(.68rem,2.8vw,.85rem)}
+.place-actions{flex-wrap:nowrap}
+.place-btn{white-space:nowrap;font-size:clamp(.72rem,3vw,.92rem);padding-left:8px;padding-right:8px}
+.place-tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.place-tag{white-space:nowrap}
+.stat-label,.stat-value{white-space:nowrap}
