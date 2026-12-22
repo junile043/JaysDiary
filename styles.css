@@ -243,3 +243,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .place-tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
 .place-tag{font-size:.8rem;padding:3px 9px;border-radius:999px;background:var(--surface-2,#1e2b24);color:var(--muted)}
 .place-tag.baby{color:var(--mint);font-weight:700}
+
+/* 나들이·소셜 핫플 소메뉴: 대메뉴와 구분되는 디자인 */
+.social-sub{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;padding:8px;border-radius:14px;background:rgba(94,234,212,.06);border:1px dashed rgba(94,234,212,.35)}
+.sub-chip{font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(94,234,212,.45);background:transparent;color:var(--mint,#5eead4);cursor:pointer}
+.sub-chip.small{font-size:.78rem;padding:4px 10px}
+.sub-chip.active{background:var(--mint,#5eead4);color:#0d1512;border-color:transparent;font-weight:800}

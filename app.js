@@ -186,12 +186,12 @@ const PLACE_CATEGORIES = [
   { key: "social", label: "소셜 핫플" },
 ];
 const PLACES = [
-  { cat: "kidscafe", name: "우리끼리 키즈카페 블럭마을 대평점", area: "대평동", address: "세종 대평로 71 4층", phone: "1899-3635", hours: "무인 대관 · 예약제", price: "", note: "집에서 가장 가까운 무인 대관 키즈카페. 예약한 시간에만 우리 가족이 이용해요." },
-  { cat: "kidscafe", name: "스타키즈카페", area: "보람동", address: "세종 호려울로 29 세종시드니 5층", phone: "044-862-8859", hours: "매일 10:00~20:00", price: "아이 1시간 7,000원 · 2시간 12,000원 / 어른 3,500원(음료 포함)", note: "한눈에 들어오는 규모라 영유아가 놀기 좋아요." },
-  { cat: "kidscafe", name: "꿀잼키즈룸 세종시청점", area: "보람동", address: "세종 남세종로 466 302호", phone: "", hours: "무인 대관 · 예약제", price: "", note: "시청 인근 무인 키즈룸. 네이버 예약으로 시간을 잡아요." },
-  { cat: "kidscafe", name: "사과나무 키즈놀이터", area: "소담동", address: "세종 법원2로 18 리치타워2 412호", phone: "0507-1346-8097", hours: "매일 09:00~22:00", price: "대관 30분 평일 10,000원 · 주말/공휴일 12,000원", note: "영유아에게 맞는 아담한 대관 공간. 네이버 예약 가능." },
-  { cat: "kidscafe", name: "우리끼리 무지개마을 반곡점", area: "반곡동", address: "세종 국책연구원2로 18 알파타워 6층", phone: "1899-3635", hours: "매일 09:00~23:50 · 연중무휴", price: "대관 30분 평일 13,000원 · 주말/공휴일 18,000원", note: "무인 대관. 자동차 장난감이 많아요." },
-  { cat: "kidscafe", name: "펀펀키즈 소담점", area: "소담동", address: "세종 법원2로 12 거북선1 5층", phone: "044-867-3231", hours: "", price: "", note: "소담동 키즈카페. 운영시간은 전화로 확인하세요." },
+  { cat: "kids", name: "우리끼리 키즈카페 블럭마을 대평점", area: "대평동", address: "세종 대평로 71 4층", phone: "1899-3635", hours: "무인 대관 · 예약제", price: "", note: "집에서 가장 가까운 무인 대관 키즈카페. 예약한 시간에만 우리 가족이 이용해요." },
+  { cat: "kids", name: "스타키즈카페", area: "보람동", address: "세종 호려울로 29 세종시드니 5층", phone: "044-862-8859", hours: "매일 10:00~20:00", price: "아이 1시간 7,000원 · 2시간 12,000원 / 어른 3,500원(음료 포함)", note: "한눈에 들어오는 규모라 영유아가 놀기 좋아요." },
+  { cat: "kids", name: "꿀잼키즈룸 세종시청점", area: "보람동", address: "세종 남세종로 466 302호", phone: "", hours: "무인 대관 · 예약제", price: "", note: "시청 인근 무인 키즈룸. 네이버 예약으로 시간을 잡아요." },
+  { cat: "kids", name: "사과나무 키즈놀이터", area: "소담동", address: "세종 법원2로 18 리치타워2 412호", phone: "0507-1346-8097", hours: "매일 09:00~22:00", price: "대관 30분 평일 10,000원 · 주말/공휴일 12,000원", note: "영유아에게 맞는 아담한 대관 공간. 네이버 예약 가능." },
+  { cat: "kids", name: "우리끼리 무지개마을 반곡점", area: "반곡동", address: "세종 국책연구원2로 18 알파타워 6층", phone: "1899-3635", hours: "매일 09:00~23:50 · 연중무휴", price: "대관 30분 평일 13,000원 · 주말/공휴일 18,000원", note: "무인 대관. 자동차 장난감이 많아요." },
+  { cat: "kids", name: "펀펀키즈 소담점", area: "소담동", address: "세종 법원2로 12 거북선1 5층", phone: "044-867-3231", hours: "", price: "", note: "소담동 키즈카페. 운영시간은 전화로 확인하세요." },
   { cat: "pool", name: "워터베베 세종 대평점", area: "대평동", address: "세종 대평4길 17 센트럴테라스 304호", phone: "0507-1418-0774", hours: "예약제", price: "", note: "집 가까운 아기수영·물놀이 공간. 인스타그램 @waterbebe_sj 에서 예약 안내를 봐요." },
   { cat: "pool", name: "세종해피키즈풀", area: "대평동", address: "세종 대평3길 17 해피라움페스타 지하1층", phone: "", hours: "평일 14:00~21:00 · 토 09:00~14:00 · 일 휴무", price: "", note: "어린이 수영 강습 중심. 유아반 시간은 문의하세요." },
   { cat: "pool", name: "보람수영장", area: "보람동", address: "세종 호려울로 42 보람동 복합커뮤니티센터", phone: "044-850-1284", hours: "평일 06:00~21:00 · 토 06:00~17:00 · 일 휴관", price: "", note: "수심 0.6m 유아풀과 체온유지풀이 있는 공공 수영장." },
@@ -280,14 +280,14 @@ function renderPlaces() {
     const regions = ["전국", ...new Set(PLACES.filter((p) => p.cat === selectedPlaceCat).map((p) => p.region).filter(Boolean))];
     $("placeSub").innerHTML = `
       <div class="social-sub">
-        <button type="button" class="info-chip ${placeMode === "rank" ? "active" : ""}" data-place-mode="rank">🏆 인기순위 TOP 30</button>
-        <button type="button" class="info-chip ${placeMode === "region" ? "active" : ""}" data-place-mode="region">📍 지역별 조회</button>
-        <button type="button" class="info-chip ${placeMode === "keyword" ? "active" : ""}" data-place-mode="keyword">🔎 키워드 검색</button>
+        <button type="button" class="sub-chip ${placeMode === "rank" ? "active" : ""}" data-place-mode="rank">🏆 인기순위 TOP 30</button>
+        <button type="button" class="sub-chip ${placeMode === "region" ? "active" : ""}" data-place-mode="region">📍 지역별 조회</button>
+        <button type="button" class="sub-chip ${placeMode === "keyword" ? "active" : ""}" data-place-mode="keyword">🔎 키워드 검색</button>
       </div>
       ${placeMode === "region" ? `<div class="social-sub">${regions.map((r) =>
-        `<button type="button" class="info-chip ${r === placeRegion ? "active" : ""}" data-place-region="${r}">${r}</button>`).join("")}</div>` : ""}
+        `<button type="button" class="sub-chip small ${r === placeRegion ? "active" : ""}" data-place-region="${r}">${r}</button>`).join("")}</div>` : ""}
       ${placeMode === "keyword" ? `<div class="social-sub">${PLACE_KEYWORDS.map((k) =>
-        `<button type="button" class="info-chip ${k === placeKeyword ? "active" : ""}" data-place-keyword="${k}">${k}</button>`).join("")}</div>
+        `<button type="button" class="sub-chip small ${k === placeKeyword ? "active" : ""}" data-place-keyword="${k}">${k}</button>`).join("")}</div>
         <p class="muted small">키워드를 고르거나 위 검색창에 직접 입력하세요.</p>` : ""}
       <p class="muted small">전국 단위로, 재이(20개월)와 함께 갈 수 있는 곳만 골랐어요.${selectedPlaceCat === "social" ? " 순위는 소셜 반응·후기 빈도 기준이에요." : ""} 현재 ${PLACES.filter((p) => p.cat === selectedPlaceCat).length}곳 등록, 계속 늘려갈게요.</p>`;
     $("placeSub").querySelectorAll("[data-place-mode]").forEach((btn) =>
