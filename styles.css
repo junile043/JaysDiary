@@ -270,3 +270,10 @@ button.place-btn{border:0;cursor:pointer;font:inherit}
 .place-tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .place-tag{white-space:nowrap}
 .stat-label,.stat-value{white-space:nowrap}
+
+.tabbar{flex-wrap:nowrap!important}
+.tabbar .tab{flex:1 1 0;min-width:0;padding-left:2px;padding-right:2px}
+.banner-text{min-width:0}
+.banner-text .banner-main{white-space:nowrap;font-size:clamp(1rem,4.6vw,1.32rem)}
+.banner-text .banner-sub,.banner-text .banner-date{white-space:nowrap;font-size:clamp(.85rem,3.8vw,1.05rem)}
+.play-title{white-space:nowrap;font-size:clamp(1rem,4.6vw,1.3rem)}

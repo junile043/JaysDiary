@@ -876,11 +876,13 @@ init();
 
 document.addEventListener("click", (e) => {
   if (!e.target.closest("[data-ddocdoc]")) return;
-  const start = Date.now();
-  window.location.href = "ddocdoc://";
-  setTimeout(() => {
-    if (!document.hidden && Date.now() - start < 2500) {
-      window.location.href = "https://www.ddocdoc.com/";
-    }
-  }, 1200);
+  const schemes = ["sayup://", "ddocdoc://", "bbros://"];
+  let i = 0;
+  const tryNext = () => {
+    if (document.hidden) return;
+    if (i >= schemes.length) { window.location.href = "https://www.ddocdoc.com/"; return; }
+    window.location.href = schemes[i++];
+    setTimeout(tryNext, 900);
+  };
+  tryNext();
 });
