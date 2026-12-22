@@ -81,7 +81,7 @@ const SETUP_NOTICE = "아직 새 공유 테이블이 준비되지 않았어요. 
 /* ---------- 탭 ---------- */
 function switchTab(name) {
   document.querySelectorAll(".tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === name));
-  ["home", "diary", "growth", "checkup", "info"].forEach((tab) => { $(`tab-${tab}`).hidden = tab !== name; });
+  ["home", "diary", "growth", "checkup", "info", "places"].forEach((tab) => { $(`tab-${tab}`).hidden = tab !== name; });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 document.querySelectorAll(".tab").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
@@ -175,6 +175,59 @@ function renderInfo() {
       <article class="info-card"><ul>${group.learn.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></article>
     </div>`;
 }
+
+
+/* ---------- 동네정보: 세종 키즈카페·유아수영장·유아용품점 ---------- */
+const PLACE_CATEGORIES = [
+  { key: "all", label: "전체" },
+  { key: "kidscafe", label: "키즈카페" },
+  { key: "pool", label: "유아수영장" },
+  { key: "shop", label: "유아용품점" },
+];
+const PLACES = [
+  { cat: "kidscafe", name: "우리끼리 키즈카페 블럭마을 대평점", area: "대평동", address: "세종 대평로 71 4층", phone: "1899-3635", hours: "무인 대관 · 예약제", price: "", note: "집에서 가장 가까운 무인 대관 키즈카페. 예약한 시간에만 우리 가족이 이용해요." },
+  { cat: "kidscafe", name: "스타키즈카페", area: "보람동", address: "세종 호려울로 29 세종시드니 5층", phone: "044-862-8859", hours: "매일 10:00~20:00", price: "아이 1시간 7,000원 · 2시간 12,000원 / 어른 3,500원(음료 포함)", note: "한눈에 들어오는 규모라 영유아가 놀기 좋아요." },
+  { cat: "kidscafe", name: "꿀잼키즈룸 세종시청점", area: "보람동", address: "세종 남세종로 466 302호", phone: "", hours: "무인 대관 · 예약제", price: "", note: "시청 인근 무인 키즈룸. 네이버 예약으로 시간을 잡아요." },
+  { cat: "kidscafe", name: "사과나무 키즈놀이터", area: "소담동", address: "세종 법원2로 18 리치타워2 412호", phone: "0507-1346-8097", hours: "매일 09:00~22:00", price: "대관 30분 평일 10,000원 · 주말/공휴일 12,000원", note: "영유아에게 맞는 아담한 대관 공간. 네이버 예약 가능." },
+  { cat: "kidscafe", name: "우리끼리 무지개마을 반곡점", area: "반곡동", address: "세종 국책연구원2로 18 알파타워 6층", phone: "1899-3635", hours: "매일 09:00~23:50 · 연중무휴", price: "대관 30분 평일 13,000원 · 주말/공휴일 18,000원", note: "무인 대관. 자동차 장난감이 많아요." },
+  { cat: "kidscafe", name: "펀펀키즈 소담점", area: "소담동", address: "세종 법원2로 12 거북선1 5층", phone: "044-867-3231", hours: "", price: "", note: "소담동 키즈카페. 운영시간은 전화로 확인하세요." },
+  { cat: "pool", name: "워터베베 세종 대평점", area: "대평동", address: "세종 대평4길 17 센트럴테라스 304호", phone: "0507-1418-0774", hours: "예약제", price: "", note: "집 가까운 아기수영·물놀이 공간. 인스타그램 @waterbebe_sj 에서 예약 안내를 봐요." },
+  { cat: "pool", name: "세종해피키즈풀", area: "대평동", address: "세종 대평3길 17 해피라움페스타 지하1층", phone: "", hours: "평일 14:00~21:00 · 토 09:00~14:00 · 일 휴무", price: "", note: "어린이 수영 강습 중심. 유아반 시간은 문의하세요." },
+  { cat: "pool", name: "보람수영장", area: "보람동", address: "세종 호려울로 42 보람동 복합커뮤니티센터", phone: "044-850-1284", hours: "평일 06:00~21:00 · 토 06:00~17:00 · 일 휴관", price: "", note: "수심 0.6m 유아풀과 체온유지풀이 있는 공공 수영장." },
+  { cat: "pool", name: "키즈풀 수영하는코끼리", area: "고운동", address: "세종 마음로 272-4 고운메디프라자 1동 7층 701호", phone: "0507-1313-7320", hours: "매일 09:30~20:30 · 100% 예약제", price: "대관 오전/오후/종일권 (요일별 상이)", note: "온수풀이 유아풀과 키즈풀로 나뉜 대관형 키즈풀. 드로잉버블룸도 있어요." },
+  { cat: "pool", name: "퐁당퐁당", area: "보람동", address: "세종 시청대로 213 5층 506호", phone: "010-4895-0749", hours: "평일 10:00~20:30 · 주말 11:00~21:00", price: "대관 회차제 (평일 1부 160,000원~)", note: "33도 온수 아기·유아풀과 놀이공간이 있는 대관형 키즈풀." },
+  { cat: "shop", name: "링크맘 세종점", area: "나성동", address: "세종 나성남로 7-16 신영드림타워 5층", phone: "0507-1355-6374", hours: "평일 11:00~20:00 · 주말 11:00~19:00", price: "", note: "유모차·카시트부터 출산·육아용품까지 한자리에서 비교. 온누리상품권 가맹, 주차 2시간 무료 등록." },
+  { cat: "shop", name: "아가방 나성점", area: "나성동", address: "세종 나성로 96 더센트럴 3층 331호", phone: "", hours: "", price: "", note: "유아 의류 매장. 여민전 가맹점." },
+  { cat: "shop", name: "압소바해피랜드 홈플러스세종점", area: "어진동", address: "세종 절재로 154 홈플러스세종점 2층", phone: "", hours: "", price: "", note: "유아 의류. 홈플러스 세종점 임시휴업 중이라 방문 전 영업 여부를 꼭 확인하세요." },
+  { cat: "shop", name: "토이박사 세종점", area: "장군면", address: "세종 장군면 월현윗길 178", phone: "", hours: "", price: "", note: "창고형 장난감 할인매장. 규모가 크고 할인 품목이 많아요." },
+];
+let selectedPlaceCat = "all";
+function renderPlaces() {
+  const query = ($("placeSearch").value || "").trim();
+  $("placeChips").innerHTML = PLACE_CATEGORIES.map((c) =>
+    `<button type="button" role="tab" class="info-chip ${c.key === selectedPlaceCat ? "active" : ""}" data-place-cat="${c.key}">${c.label}</button>`).join("");
+  $("placeChips").querySelectorAll("[data-place-cat]").forEach((btn) =>
+    btn.addEventListener("click", () => { selectedPlaceCat = btn.dataset.placeCat; renderPlaces(); }));
+  const catLabel = Object.fromEntries(PLACE_CATEGORIES.map((c) => [c.key, c.label]));
+  const list = PLACES.filter((p) =>
+    (selectedPlaceCat === "all" || p.cat === selectedPlaceCat) &&
+    (!query || `${p.name} ${p.area} ${p.address} ${catLabel[p.cat]}`.includes(query)));
+  $("placeList").innerHTML = list.length ? list.map((p) => `
+    <article class="place-card">
+      <div class="place-head"><h3>${escapeHtml(p.name)}</h3><span class="place-cat">${catLabel[p.cat]} · ${escapeHtml(p.area)}</span></div>
+      <p class="place-addr">${escapeHtml(p.address)}</p>
+      ${p.hours ? `<p class="place-meta">🕐 ${escapeHtml(p.hours)}</p>` : ""}
+      ${p.price ? `<p class="place-meta">💰 ${escapeHtml(p.price)}</p>` : ""}
+      ${p.note ? `<p class="place-note">${escapeHtml(p.note)}</p>` : ""}
+      <div class="place-actions">
+        <a class="place-btn" href="https://map.naver.com/p/search/${encodeURIComponent(p.name + " " + p.address)}" target="_blank" rel="noopener">지도 보기</a>
+        ${p.phone ? `<a class="place-btn secondary-link" href="tel:${p.phone.replace(/-/g, "")}">전화 ${escapeHtml(p.phone)}</a>` : ""}
+      </div>
+    </article>`).join("")
+    : `<p class="muted">조건에 맞는 장소가 없어요. 검색어를 바꿔보세요.</p>`;
+}
+$("placeSearch").addEventListener("input", renderPlaces);
+renderPlaces();
 
 const MILESTONES = [
   { group: "0~3개월", items: ["사회적 미소 짓기", "엎드려 머리 들기", "옹알이 시작", "눈으로 물건 따라보기"] },

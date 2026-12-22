@@ -220,3 +220,17 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .profile-message{text-align:center;font-weight:500}
 .profile-message:not(:empty){background:var(--card);border-radius:14px;padding:10px 14px;color:var(--mint)}
 .profile-message.error:not(:empty){color:var(--danger)}
+
+/* 동네정보 */
+.place-chips{margin-top:14px}
+.place-card{background:var(--card);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px}
+.place-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.place-head h3{margin:0;font-size:1.18rem;font-family:"Gowun Dodum","Pretendard Variable",Pretendard,sans-serif;font-weight:400}
+.place-cat{color:var(--mint);font-weight:700;font-size:.88rem;white-space:nowrap}
+.place-addr{margin:6px 0 0;color:var(--ink)}
+.place-meta{margin:4px 0 0;color:var(--muted)}
+.place-note{margin:8px 0 0;color:var(--muted)}
+.place-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.place-btn{background:var(--mint);color:var(--mint-ink);font-weight:750;text-decoration:none;border-radius:999px;padding:10px 18px}
+.place-btn.secondary-link{background:var(--card3);color:var(--ink)}
+.tabbar .tab{font-size:.78rem}
