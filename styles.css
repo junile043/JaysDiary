@@ -236,3 +236,6 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .tabbar .tab{font-size:.78rem}
 
 .place-channel{margin:6px 0 0;color:var(--orange-soft);font-weight:700;font-size:.92rem}
+
+.social-sub{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.place-rank{color:var(--orange-soft)}
