@@ -241,6 +241,26 @@ const PLACES = [
   { cat: "trip", name: "속초 국립산악박물관", region: "강원", rank: 21, tags: "실내 박물관 무료", area: "강원 속초", address: "강원 속초시 미시령로 3054", phone: "", hours: "화~일 09:00~18:00 · 월요일 휴관", price: "무료", note: "실내 암벽 체험이 있는 무료 박물관. 속초 여행과 묶기 좋아요." },
   { cat: "trip", name: "제주 아르떼뮤지엄", region: "제주", rank: 22, tags: "실내 전시", area: "제주 애월", address: "제주 제주시 애월읍 어림비로 478", phone: "", hours: "", price: "", note: "빛과 소리의 몰입형 전시. 아이가 신기해하는 실내 명소예요." },
   { cat: "trip", name: "여수 아쿠아플라넷", region: "전남", rank: 23, tags: "실내 동물", area: "전남 여수", address: "전남 여수시 오동도로 61-11", phone: "", hours: "", price: "", note: "벨루가를 볼 수 있는 아쿠아리움. 여수 밤바다와 함께 묶어요." },
+  {"cat": "social", "name": "명지아쿠아플레이하우스", "region": "부산", "rank": 11, "tags": "실내 물놀이 놀이", "channel": "인스타그램", "area": "부산 강서구 명지", "address": "부산 강서구 명지국제8로", "phone": "", "hours": "", "price": "", "note": "보호자 8,900원으로 정글짐·볼풀·기차·수족관까지 2시간 이용 후기가 화제예요.", "source": "https://www.instagram.com/reel/DVILhqIDyAa/"},
+  {"cat": "social", "name": "우리끼리 키즈카페 전주 효천점", "region": "전북", "rank": 12, "tags": "실내 놀이 대관", "channel": "인스타그램", "area": "전주 완산구", "address": "전북 전주시 완산구 천잠로 62", "phone": "", "hours": "", "price": "", "note": "인원 제한 없는 대관 키즈카페로 소셜 후기가 많아요.", "source": "https://www.instagram.com/reel/DLl1YGlz-2r/"},
+  {"cat": "social", "name": "헬로밀가루 부천점", "region": "경기", "rank": 13, "tags": "실내 놀이 체험", "channel": "인스타그램", "area": "경기 부천", "address": "경기 부천시", "phone": "", "hours": "", "price": "", "note": "밀가루·모래 놀이와 쿠킹 클래스가 있는 감성 키즈카페예요.", "source": "https://www.instagram.com/p/DFQScURTrFO/"},
+  {"cat": "social", "name": "뽀로로파크 잠실점", "region": "서울", "rank": 14, "tags": "실내 놀이 캐릭터", "channel": "소셜", "area": "서울 송파", "address": "서울 송파구 올림픽로 240 롯데월드", "phone": "", "hours": "", "price": "", "note": "뽀로로 캐릭터 실내 테마파크. 어린아이 첫 테마파크로 인기예요."},
+  {"cat": "social", "name": "키자니아 서울", "region": "서울", "rank": 15, "tags": "실내 체험", "channel": "소셜", "area": "서울 송파", "address": "서울 송파구 올림픽로 240", "phone": "", "hours": "", "price": "", "note": "직업체험 테마파크. 재이가 조금 더 크면 본격적으로 즐기기 좋아요."},
+  {"cat": "social", "name": "한국잡월드 어린이체험관", "region": "경기", "rank": 16, "tags": "실내 체험", "channel": "소셜", "area": "경기 성남 분당", "address": "경기 성남시 분당구 분당수서로 501", "phone": "", "hours": "", "price": "", "note": "어린이 직업체험관. 예약제로 운영돼요."},
+  {"cat": "social", "name": "국립항공박물관", "region": "서울", "rank": 17, "tags": "실내 박물관 무료", "channel": "소셜", "area": "서울 강서", "address": "서울 강서구 하늘길 177", "phone": "", "hours": "", "price": "", "note": "비행기 전시와 어린이 체험이 있는 무료 박물관이에요."},
+  {"cat": "social", "name": "서울식물원", "region": "서울", "rank": 18, "tags": "실내 실외 자연", "channel": "소셜", "area": "서울 강서 마곡", "address": "서울 강서구 마곡동로 161", "phone": "", "hours": "", "price": "", "note": "온실과 야외 정원이 함께 있어 겨울에도 초록을 볼 수 있어요."},
+  {"cat": "social", "name": "안성팜랜드", "region": "경기", "rank": 19, "tags": "실외 동물 자연", "channel": "소셜", "area": "경기 안성", "address": "경기 안성시 공도읍 대신두길 28", "phone": "", "hours": "", "price": "", "note": "동물 먹이주기와 넓은 초원이 있는 체험 목장이에요."},
+  {"cat": "social", "name": "포레스트 아웃팅스 송도", "region": "인천", "rank": 20, "tags": "실내 카페 자연", "channel": "소셜", "area": "인천 연수 송도", "address": "인천 연수구 청량로 145", "phone": "", "hours": "", "price": "", "note": "식물 가득한 대형 카페로 소셜 사진이 많은 곳이에요."},
+  {"cat": "social", "name": "부산 롯데월드 어드벤처", "region": "부산", "rank": 21, "tags": "실외 놀이공원", "channel": "소셜", "area": "부산 기장", "address": "부산 기장군 기장읍 동부산관광로 42", "phone": "", "hours": "", "price": "", "note": "동화 테마 놀이공원. 어린아이용 구역이 따로 있어요."},
+  {"cat": "social", "name": "대구 네이처파크", "region": "대구", "rank": 22, "tags": "실외 동물 자연", "channel": "소셜", "area": "대구 달성", "address": "대구 달성군 가창면 가창로 891", "phone": "", "hours": "", "price": "", "note": "동물과 자연이 함께 있는 생태공원형 동물원이에요."},
+  {"cat": "social", "name": "광주 우치공원 동물원", "region": "광주", "rank": 23, "tags": "실외 동물 공원 무료", "channel": "소셜", "area": "광주 북구", "address": "광주 북구 우치로 677", "phone": "", "hours": "", "price": "", "note": "무료 동물원과 놀이공원이 함께 있는 공원이에요."},
+  {"cat": "social", "name": "대전 뿌리공원", "region": "대전", "rank": 24, "tags": "실외 공원 자연 무료", "channel": "소셜", "area": "대전 중구", "address": "대전 중구 뿌리공원로 79", "phone": "", "hours": "", "price": "", "note": "넓은 잔디와 산책로가 있는 무료 공원. 피크닉하기 좋아요."},
+  {"cat": "social", "name": "국립현대미술관 청주", "region": "충북", "rank": 25, "tags": "실내 전시 무료", "channel": "소셜", "area": "충북 청주", "address": "충북 청주시 청원구 상당로 314", "phone": "", "hours": "", "price": "", "note": "넓은 실내 전시 공간. 유모차로 돌기 편해요."},
+  {"cat": "social", "name": "전주 한옥마을 경기전", "region": "전북", "rank": 26, "tags": "실외 자연 산책", "channel": "소셜", "area": "전주 완산구", "address": "전북 전주시 완산구 태조로 44", "phone": "", "hours": "", "price": "", "note": "한옥 골목 산책과 간식 먹거리가 많은 대표 나들이 코스예요."},
+  {"cat": "social", "name": "강릉 아르떼뮤지엄", "region": "강원", "rank": 27, "tags": "실내 전시", "channel": "소셜", "area": "강원 강릉", "address": "강원 강릉시 난설헌로 131", "phone": "", "hours": "", "price": "", "note": "몰입형 미디어아트 전시. 강릉 여행과 묶기 좋아요."},
+  {"cat": "social", "name": "경주 동궁원", "region": "경북", "rank": 28, "tags": "실내 실외 자연 동물", "channel": "소셜", "area": "경북 경주", "address": "경북 경주시 보문로 74-14", "phone": "", "hours": "", "price": "", "note": "식물원과 버드파크가 함께 있는 곳이에요."},
+  {"cat": "social", "name": "울산 장생포 고래박물관", "region": "울산", "rank": 29, "tags": "실내 박물관 동물", "channel": "소셜", "area": "울산 남구", "address": "울산 남구 장생포고래로 244", "phone": "", "hours": "", "price": "", "note": "고래 전시와 모노레일이 있는 박물관이에요."},
+  {"cat": "social", "name": "제주 뽀로로앤타요 테마파크", "region": "제주", "rank": 30, "tags": "실내 놀이 캐릭터", "channel": "소셜", "area": "제주 서귀포", "address": "제주 서귀포시 안덕면 병악로 269", "phone": "", "hours": "", "price": "", "note": "뽀로로·타요 캐릭터 테마파크. 비 오는 날 제주 실내 코스로 인기예요."},
 ];
 let selectedPlaceCat = "kids";
 let placeMode = "rank";
@@ -260,7 +280,7 @@ function renderPlaces() {
     const regions = ["전국", ...new Set(PLACES.filter((p) => p.cat === selectedPlaceCat).map((p) => p.region).filter(Boolean))];
     $("placeSub").innerHTML = `
       <div class="social-sub">
-        <button type="button" class="info-chip ${placeMode === "rank" ? "active" : ""}" data-place-mode="rank">🏆 인기순위 TOP 100</button>
+        <button type="button" class="info-chip ${placeMode === "rank" ? "active" : ""}" data-place-mode="rank">🏆 인기순위 TOP 30</button>
         <button type="button" class="info-chip ${placeMode === "region" ? "active" : ""}" data-place-mode="region">📍 지역별 조회</button>
         <button type="button" class="info-chip ${placeMode === "keyword" ? "active" : ""}" data-place-mode="keyword">🔎 키워드 검색</button>
       </div>
