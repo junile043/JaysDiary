@@ -183,7 +183,7 @@ const PLACE_CATEGORIES = [
   { key: "kidscafe", label: "키즈카페" },
   { key: "pool", label: "유아수영장" },
   { key: "shop", label: "유아용품점" },
-  { key: "sejong", label: "세종 인근 나들이" },
+  { key: "sejong", label: "세종·대전 나들이" },
   { key: "nation", label: "전국 나들이" },
   { key: "social", label: "소셜 핫플" },
 ];
@@ -227,6 +227,7 @@ const PLACES = [
   { cat: "social", name: "워커힐 포레스트파크", channel: "인스타그램", area: "서울 광진", address: "서울 광진구 워커힐로 177 그랜드 워커힐 서울", phone: "", hours: "시즌 운영 · 홈페이지 확인", price: "", note: "소셜에서 아이 동반 글램핑으로 화제인 곳. 숲속에서 낮부터 저녁까지 놀기 좋아요.", source: "https://www.instagram.com/p/DM68ZhmJuzb/" },
   { cat: "social", name: "대한목장 홀리랜드", channel: "인스타그램", area: "제주 서귀포", address: "제주 서귀포시 남원읍 하례로620번길 19", phone: "", hours: "", price: "", note: "인스타 감성 사진으로 유명한 제주 목장 카페. 아이와 산책하며 사진 찍기 좋아요.", source: "https://www.instagram.com/p/DQ1R8CkCdwy/" },
   { cat: "social", name: "루원시티 퍼플주니어 키즈카페", channel: "인스타그램", area: "인천 서구", address: "인천 서구 루원시티", phone: "", hours: "", price: "", note: "보라색 테마 실내놀이터로 소셜 후기가 많은 키즈카페. 정확한 주소는 지도에서 확인하세요.", source: "https://www.instagram.com/reel/DXk8gXhk1XQ/" },
+  { cat: "social", name: "세종시교육청 평생교육원 이도마루", channel: "인스타그램", area: "세종 산울동", address: "세종 산울3로 124", phone: "044-908-0153", hours: "월~금 09:00~21:00 · 토 09:00~18:00 · 일요일 휴관 (어린이자료실 평일 ~19:00)", price: "무료", note: "월요일에도 여는 어린이도서관으로 인스타에서 화제예요. 그림책 읽고 잔디 중정에서 놀기 좋아요.", source: "https://www.instagram.com/reel/DhKr0mOypwH/" },
 ];
 let selectedPlaceCat = "all";
 function renderPlaces() {
