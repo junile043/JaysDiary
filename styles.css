@@ -304,3 +304,16 @@ input,select,textarea{font-size:16px;line-height:1.5}
 .tab{padding-top:8px;padding-bottom:6px}
 .hero-card{border-radius:24px}
 .stat-card strong{font-variant-numeric:tabular-nums}
+
+/* Muse 콘셉트: 따뜻하고 장난기 있는 세련미 */
+:root{--mint:#35d0ba;--orange:#ff9a5c;--yellow:#ffd166}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(53,208,186,.14),transparent 60%),radial-gradient(700px 420px at -10% 20%,rgba(255,154,92,.10),transparent 55%),var(--bg)}
+.hero-card{box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.primary{background:linear-gradient(135deg,var(--mint),#7be3c3);color:#05231d;font-weight:800}
+.write-btn{background:linear-gradient(135deg,var(--orange),var(--yellow));color:#3d1e08}
+.tab.active{color:var(--mint)}
+.chip.active,.sub-chip.active{background:var(--mint);color:#05231d;border-color:var(--mint)}
+.stat-card:nth-child(2) strong{color:var(--orange)}
+.stat-card:nth-child(3) strong{color:var(--yellow)}
+.page-head h1{position:relative}
+.entry,.place-card,.hospital-card{border-radius:22px}
