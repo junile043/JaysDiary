@@ -317,3 +317,13 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(53,208,186,.14),tra
 .stat-card:nth-child(3) strong{color:var(--yellow)}
 .page-head h1{position:relative}
 .entry,.place-card,.hospital-card{border-radius:22px}
+
+.cal{margin:14px 0;padding:18px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head button{width:40px;height:40px;padding:0;font-size:1.3rem}
+.cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-week span{color:var(--muted);font-size:.82rem;padding:4px 0}
+.cal-day{position:relative;height:42px;padding:0;background:transparent;border-radius:12px;font-weight:600}
+.cal-day.has::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;border-radius:50%;background:var(--mint);transform:translateX(-50%)}
+.cal-day.sel{background:var(--mint);color:#05231d}
+.cal-day.sel::after{background:#05231d}

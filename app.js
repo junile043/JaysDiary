@@ -630,13 +630,34 @@ function entryCard(entry, withActions) {
       </div>
     </article>`;
 }
+
+let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), selectedDate = null;
+function renderCalendar() {
+  const wrap = $("diaryCalendar"); if (!wrap) return;
+  const first = new Date(calYear, calMonth, 1), days = new Date(calYear, calMonth + 1, 0).getDate();
+  const has = new Set(entriesCache.map((e) => e.date));
+  let cells = "";
+  for (let i = 0; i < first.getDay(); i++) cells += "<span></span>";
+  for (let d = 1; d <= days; d++) {
+    const iso = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    cells += `<button type="button" class="cal-day${has.has(iso) ? " has" : ""}${selectedDate === iso ? " sel" : ""}" data-date="${iso}">${d}</button>`;
+  }
+  wrap.innerHTML = `<div class="cal-head"><button type="button" data-cal="-1">‹</button><strong>${calYear}년 ${calMonth + 1}월</strong><button type="button" data-cal="1">›</button></div>
+    <div class="cal-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="cal-grid">${cells}</div>
+    ${selectedDate ? `<button type="button" class="text-button mint-link" data-cal-clear="1">전체 기록 보기</button>` : ""}`;
+}
+
 function renderEntries() {
   const wrap = $("entries");
   if (!entriesCache.length) {
     wrap.innerHTML = '<div class="empty">아직 기록이 없어요. 오늘 재이의 모습을 첫 기록으로 남겨보세요.</div>';
     return;
   }
-  wrap.innerHTML = entriesCache.map((entry) => entryCard(entry, true)).join("");
+  renderCalendar();
+  const list = selectedDate ? entriesCache.filter((e) => e.date === selectedDate) : entriesCache;
+  $("listTitle").textContent = selectedDate ? `${selectedDate} 기록` : "함께 쌓인 날들";
+  wrap.innerHTML = list.length ? list.map((entry) => entryCard(entry, true)).join("") : '<div class="empty">이 날짜에는 기록이 없어요.</div>';
   wrap.querySelectorAll("[data-edit]").forEach((button) => button.addEventListener("click", () => startEdit(button.dataset.edit)));
   wrap.querySelectorAll("[data-delete]").forEach((button) => button.addEventListener("click", () => deleteEntry(button.dataset.delete)));
 }
@@ -893,4 +914,12 @@ $("writeButton").addEventListener("click", () => {
   const form = $("entryForm");
   form.hidden = !form.hidden;
   if (!form.hidden) { form.scrollIntoView({ behavior: "smooth" }); $("entryTitle").focus(); }
+});
+
+document.addEventListener("click", (e) => {
+  const day = e.target.closest("[data-date]");
+  if (day) { selectedDate = selectedDate === day.dataset.date ? null : day.dataset.date; renderEntries(); return; }
+  const nav = e.target.closest("[data-cal]");
+  if (nav) { calMonth += Number(nav.dataset.cal); if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); return; }
+  if (e.target.closest("[data-cal-clear]")) { selectedDate = null; renderEntries(); }
 });
