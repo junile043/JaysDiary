@@ -631,18 +631,16 @@ function entryCard(entry, withActions) {
     </article>`;
 }
 
-let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), selectedDate = null;
+let weekStart = (() => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - d.getDay()); return d; })(), selectedDate = null;
+function isoOf(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
 function renderCalendar() {
   const wrap = $("diaryCalendar"); if (!wrap) return;
-  const first = new Date(calYear, calMonth, 1), days = new Date(calYear, calMonth + 1, 0).getDate();
   const has = new Set(entriesCache.map((e) => e.date));
+  const end = new Date(weekStart); end.setDate(end.getDate()+6);
   let cells = "";
-  for (let i = 0; i < first.getDay(); i++) cells += "<span></span>";
-  for (let d = 1; d <= days; d++) {
-    const iso = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-    cells += `<button type="button" class="cal-day${has.has(iso) ? " has" : ""}${selectedDate === iso ? " sel" : ""}" data-date="${iso}">${d}</button>`;
-  }
-  wrap.innerHTML = `<div class="cal-head"><button type="button" data-cal="-1">‹</button><strong>${calYear}년 ${calMonth + 1}월</strong><button type="button" data-cal="1">›</button></div>
+  for (let i=0;i<7;i++){ const d=new Date(weekStart); d.setDate(d.getDate()+i); const iso=isoOf(d);
+    cells += `<button type="button" class="cal-day${has.has(iso)?" has":""}${selectedDate===iso?" sel":""}" data-date="${iso}">${d.getDate()}</button>`; }
+  wrap.innerHTML = `<div class="cal-head"><button type="button" data-cal="-7">‹</button><strong>${weekStart.getFullYear()}년 ${weekStart.getMonth()+1}월 ${weekStart.getDate()}일 ~ ${end.getMonth()+1}월 ${end.getDate()}일</strong><button type="button" data-cal="7">›</button></div>
     <div class="cal-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="cal-grid">${cells}</div>
     ${selectedDate ? `<button type="button" class="text-button mint-link" data-cal-clear="1">전체 기록 보기</button>` : ""}`;
@@ -920,6 +918,6 @@ document.addEventListener("click", (e) => {
   const day = e.target.closest("[data-date]");
   if (day) { selectedDate = selectedDate === day.dataset.date ? null : day.dataset.date; renderEntries(); return; }
   const nav = e.target.closest("[data-cal]");
-  if (nav) { calMonth += Number(nav.dataset.cal); if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); return; }
+  if (nav) { weekStart.setDate(weekStart.getDate() + Number(nav.dataset.cal)); renderCalendar(); return; }
   if (e.target.closest("[data-cal-clear]")) { selectedDate = null; renderEntries(); }
 });

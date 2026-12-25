@@ -332,3 +332,5 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(53,208,186,.14),tra
 .panel{margin:10px 0!important}
 h1{margin:8px 0!important}h2{margin:6px 0!important}
 p{margin:6px 0!important}
+
+.list-head{position:sticky;top:0;z-index:20;background:#070b09;padding:10px 0;margin:0}
