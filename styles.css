@@ -327,3 +327,8 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(53,208,186,.14),tra
 .cal-day.has::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;border-radius:50%;background:var(--mint);transform:translateX(-50%)}
 .cal-day.sel{background:var(--mint);color:#05231d}
 .cal-day.sel::after{background:#05231d}
+.panel,.entry-card,.place-card,.stat-card,.checkup-banner{padding:12px 16px!important}
+.stat-grid,.entries,.place-list{gap:10px!important}
+.panel{margin:10px 0!important}
+h1{margin:8px 0!important}h2{margin:6px 0!important}
+p{margin:6px 0!important}
