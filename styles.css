@@ -334,3 +334,5 @@ h1{margin:8px 0!important}h2{margin:6px 0!important}
 p{margin:6px 0!important}
 
 .list-head{position:sticky;top:0;z-index:20;background:#070b09;padding:10px 0;margin:0}
+.tab-panel>h1,.page-head,.section-title,.list-head{position:sticky;top:0;z-index:30;background:#070b09;padding:10px 0;margin:0!important}
+#placeChips,#placeSub,#infoChips{position:sticky;top:52px;z-index:29;background:#070b09;padding:8px 0}

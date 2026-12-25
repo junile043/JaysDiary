@@ -921,3 +921,17 @@ document.addEventListener("click", (e) => {
   if (nav) { weekStart.setDate(weekStart.getDate() + Number(nav.dataset.cal)); renderCalendar(); return; }
   if (e.target.closest("[data-cal-clear]")) { selectedDate = null; renderEntries(); }
 });
+// 좌우 스와이프로 탭 이동
+(() => {
+  const order = ["home","info","diary","growth","places","checkup","hospital"];
+  let sx=0, sy=0;
+  document.addEventListener("touchstart",(e)=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  document.addEventListener("touchend",(e)=>{
+    const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.5) return;
+    if(e.target.closest("input,textarea,select,.info-chips,.place-chips,.tabbar")) return;
+    const cur=document.querySelector(".tab.active")?.dataset.tab||"home";
+    let i=order.indexOf(cur); i+= dx<0?1:-1;
+    if(i>=0&&i<order.length) switchTab(order[i]);
+  },{passive:true});
+})();
