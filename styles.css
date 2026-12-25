@@ -340,3 +340,8 @@ p{margin:6px 0!important}
 #placeChips{top:54px;box-shadow:0 0 0 100vmax #070b09;clip-path:inset(0 -100vmax)}
 #placeSub{top:106px;box-shadow:0 0 0 100vmax #070b09;clip-path:inset(0 -100vmax)}
 #infoChips{box-shadow:0 0 0 100vmax #070b09;clip-path:inset(0 -100vmax)}
+.tab-panel>h1,.page-head,.section-title,.list-head,#placeChips,#placeSub,#infoChips{margin-left:-18px!important;margin-right:-18px!important;padding-left:18px!important;padding-right:18px!important;background:#070b09!important;box-shadow:none!important;clip-path:none!important}
+.tab-panel>h1,.page-head{top:0}
+.section-title,.list-head{top:0}
+#placeChips{top:56px;padding-top:8px!important;padding-bottom:8px!important}
+#placeSub{top:112px}
