@@ -43,7 +43,7 @@ function setAge() {
   const months = ageMonths();
   const years = Math.floor(months / 12);
   const rest = months % 12;
-  $("statAge").textContent = years > 0 ? `${years}세 ${rest}개월` : `${months}개월`;
+  $("statAge").textContent = `${months}개월`;
   $("statDays").textContent = `D+${ageDays()}`;
 }
 function updateMilestoneCount() {
