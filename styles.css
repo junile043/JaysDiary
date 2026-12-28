@@ -345,3 +345,6 @@ p{margin:6px 0!important}
 .section-title,.list-head{top:0}
 #placeChips{top:56px;padding-top:8px!important;padding-bottom:8px!important}
 #placeSub{top:112px}
+#placeChips{top:78px!important;z-index:29}
+#placeSub{top:136px!important;z-index:28}
+#infoChips{top:78px!important}
