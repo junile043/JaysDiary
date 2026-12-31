@@ -356,3 +356,6 @@ p{margin:6px 0!important}
 #logoutButton{white-space:nowrap!important;flex:0 0 auto;padding:8px 14px!important;font-size:.85rem}
 #refreshBtn{top:20px}
 .stat-card strong,.stat-value{white-space:nowrap!important;font-size:clamp(1.15rem,5.2vw,1.7rem)!important}
+
+.news-entry img{width:100%;max-height:none;object-fit:contain;display:block;background:#fff}
+.news-file-link{display:block;padding:18px;text-align:center;color:var(--mint);font-weight:700}

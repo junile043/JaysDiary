@@ -81,7 +81,7 @@ const SETUP_NOTICE = "아직 새 공유 테이블이 준비되지 않았어요. 
 /* ---------- 탭 ---------- */
 function switchTab(name) {
   document.querySelectorAll(".tab").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === name));
-  ["home", "diary", "growth", "checkup", "info", "hospital", "places"].forEach((tab) => { $(`tab-${tab}`).hidden = tab !== name; });
+  ["home", "diary", "growth", "news", "checkup", "info", "hospital", "places"].forEach((tab) => { $(`tab-${tab}`).hidden = tab !== name; });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 document.querySelectorAll(".tab").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
@@ -562,6 +562,7 @@ async function loadEntries() {
   setMessage("listMessage", "");
   renderEntries();
   renderDashEntries();
+  renderNews();
 }
 async function loadGrowth() {
   const [measureRes, milestoneRes] = await Promise.all([
@@ -635,7 +636,7 @@ let weekStart = (() => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.
 function isoOf(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
 function renderCalendar() {
   const wrap = $("diaryCalendar"); if (!wrap) return;
-  const has = new Set(entriesCache.map((e) => e.date));
+  const has = new Set(entriesCache.filter((e)=>e.category!=="아이온소식").map((e) => e.date));
   const end = new Date(weekStart); end.setDate(end.getDate()+6);
   let cells = "";
   for (let i=0;i<7;i++){ const d=new Date(weekStart); d.setDate(d.getDate()+i); const iso=isoOf(d);
@@ -648,12 +649,13 @@ function renderCalendar() {
 
 function renderEntries() {
   const wrap = $("entries");
-  if (!entriesCache.length) {
+  const diaryEntries = entriesCache.filter((e)=>e.category!=="아이온소식");
+  if (!diaryEntries.length) {
     wrap.innerHTML = '<div class="empty">아직 기록이 없어요. 오늘 재이의 모습을 첫 기록으로 남겨보세요.</div>';
     return;
   }
   renderCalendar();
-  const list = selectedDate ? entriesCache.filter((e) => e.date === selectedDate) : entriesCache;
+  const list = selectedDate ? diaryEntries.filter((e) => e.date === selectedDate) : diaryEntries;
   $("listTitle").textContent = selectedDate ? `${selectedDate} 기록` : "함께 쌓인 날들";
   wrap.innerHTML = list.length ? list.map((entry) => entryCard(entry, true)).join("") : '<div class="empty">이 날짜에는 기록이 없어요.</div>';
   wrap.querySelectorAll("[data-edit]").forEach((button) => button.addEventListener("click", () => startEdit(button.dataset.edit)));
@@ -661,8 +663,9 @@ function renderEntries() {
 }
 function renderDashEntries() {
   const wrap = $("dashEntries");
-  if (!entriesCache.length) { wrap.innerHTML = '<div class="empty">아직 기록이 없어요.</div>'; return; }
-  wrap.innerHTML = entriesCache.slice(0, 3).map((entry) => entryCard(entry, false)).join("");
+  const diaryEntries = entriesCache.filter((e)=>e.category!=="아이온소식");
+  if (!diaryEntries.length) { wrap.innerHTML = '<div class="empty">아직 기록이 없어요.</div>'; return; }
+  wrap.innerHTML = diaryEntries.slice(0, 3).map((entry) => entryCard(entry, false)).join("");
 }
 async function resizePhoto(file) {
   const bitmap = await createImageBitmap(file);
@@ -893,6 +896,68 @@ $("entryForm").addEventListener("submit", async (event) => {
   }
 });
 
+/* ---------- 아이온 소식 ---------- */
+let newsFilter = "전체";
+function newsCard(entry){
+  const url = photoUrl(entry.photo_path);
+  const isPdf = (entry.photo_path||"").toLowerCase().endsWith(".pdf");
+  const media = url ? (isPdf ? `<a class="news-file-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">PDF 파일 열기</a>` : `<a href="${escapeHtml(url)}" target="_blank" rel="noopener"><img src="${escapeHtml(url)}" alt="${escapeHtml(entry.title)}" loading="lazy"></a>`) : "";
+  return `<article class="entry news-entry">${media}<div class="entry-body">
+    <div class="entry-meta"><span class="chip chip-cat">${escapeHtml(entry.mood||"소식지")}</span><span>${formatDate(entry.date)}</span><span>${escapeHtml(authorLabel(entry.author_email))}</span></div>
+    <h3>${escapeHtml(entry.title)}</h3>${entry.body?`<p>${escapeHtml(entry.body)}</p>`:""}
+    <div class="entry-actions"><button class="secondary" type="button" data-news-delete="${entry.id}">삭제</button></div>
+  </div></article>`;
+}
+function renderNews(){
+  const wrap=$("newsList"); if(!wrap) return;
+  const types=["전체","소식지","안내문","식단표","기타"];
+  $("newsChips").innerHTML=types.map(t=>`<button type="button" class="info-chip${newsFilter===t?" active":""}" data-news-filter="${t}">${t}</button>`).join("");
+  $("newsChips").querySelectorAll("[data-news-filter]").forEach(b=>b.addEventListener("click",()=>{newsFilter=b.dataset.newsFilter;renderNews();}));
+  let list=entriesCache.filter(e=>e.category==="아이온소식");
+  if(newsFilter!=="전체") list=list.filter(e=>e.mood===newsFilter);
+  wrap.innerHTML=list.length?list.map(newsCard).join(""):'<div class="empty">아직 올라온 소식이 없어요. 올리기 버튼으로 소식지·안내문·식단표를 올려보세요.</div>';
+  wrap.querySelectorAll("[data-news-delete]").forEach(b=>b.addEventListener("click",()=>deleteEntry(b.dataset.newsDelete)));
+}
+async function uploadNewsFile(file){
+  if(file.type==="application/pdf" || file.name.toLowerCase().endsWith(".pdf")){
+    const path=`${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.pdf`;
+    const {error}=await supabaseClient.storage.from("diary-photos").upload(path,file,{contentType:"application/pdf",upsert:false});
+    if(error) throw error; return path;
+  }
+  return uploadPhoto(file);
+}
+$("newsWriteButton").addEventListener("click",()=>{
+  const f=$("newsForm"); f.hidden=!f.hidden;
+  if(!f.hidden){ if(!$("newsDate").value) $("newsDate").value=new Date().toISOString().slice(0,10); f.scrollIntoView({behavior:"smooth",block:"start"}); }
+});
+$("newsFiles").addEventListener("change",(e)=>{
+  const n=e.target.files.length;
+  $("newsFileText").textContent=n?`${n}개 선택됨`:"사진 선택 (여러 장 가능)";
+});
+$("newsForm").addEventListener("submit",async(e)=>{
+  e.preventDefault(); $("newsSaveButton").disabled=true;
+  try{
+    const files=[...$("newsFiles").files];
+    if(!files.length && !$("newsBody").value.trim()) throw new Error("사진·파일이나 메모를 넣어주세요.");
+    setMessage("newsMessage","올리는 중이에요.");
+    const rows=[];
+    if(files.length){
+      for(const file of files){
+        const photoPath=await uploadNewsFile(file);
+        rows.push({date:$("newsDate").value,title:$("newsTitle").value.trim(),body:$("newsBody").value.trim(),category:"아이온소식",mood:$("newsType").value,photo_path:photoPath,author_email:currentUser.email.toLowerCase(),updated_at:new Date().toISOString()});
+      }
+    } else {
+      rows.push({date:$("newsDate").value,title:$("newsTitle").value.trim(),body:$("newsBody").value.trim(),category:"아이온소식",mood:$("newsType").value,photo_path:null,author_email:currentUser.email.toLowerCase(),updated_at:new Date().toISOString()});
+    }
+    const {error}=await supabaseClient.from("diary_entries").insert(rows);
+    if(error) throw error;
+    $("newsForm").reset(); $("newsForm").hidden=true; $("newsFileText").textContent="사진 선택 (여러 장 가능)";
+    setMessage("newsMessage","");
+    await loadEntries();
+  }catch(error){ setMessage("newsMessage",`저장하지 못했어요: ${error.message}`,true); }
+  finally{ $("newsSaveButton").disabled=false; }
+});
+
 init();
 
 document.addEventListener("click", (e) => {
@@ -923,7 +988,7 @@ document.addEventListener("click", (e) => {
 });
 // 좌우 스와이프로 탭 이동
 (() => {
-  const order = ["home","info","diary","growth","places","checkup","hospital"];
+  const order = ["home","info","diary","growth","places","news","checkup","hospital"];
   let sx=0, sy=0;
   document.addEventListener("touchstart",(e)=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
   document.addEventListener("touchend",(e)=>{
